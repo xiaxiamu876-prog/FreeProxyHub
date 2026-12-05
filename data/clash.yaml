@@ -1,5 +1,5 @@
 # FreeProxyHub 订阅
-# 更新时间: 2026-12-04 20:04:28
+# 更新时间: 2026-12-05 05:11:50
 # 节点数: 300
 # 注意: 免费节点可能不稳定，请自行验证
 
@@ -11,50 +11,45 @@ allow-lan: false
 
 proxies:
   - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 00-production-3273.up.railway.app, port: 443, uuid: "c92ccfd5-355d-7237-9903-5f92c81ddec8", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: [0000:0000:0000:0000:0000:ffff:5b63:7ddf], port: 2001, uuid: "61f2653c-0a4f-4278-ace4-d3bb946aa340", flow: "xtls-rprx-vision", tls: true, servername: "tgju.org", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: [0000:0000:0000:0000:0000:ffff:5b63:9012], port: 20200, uuid: "94a67a9d-b27d-42f9-bee9-05de7203b998", flow: "xtls-rprx-vision", tls: true, servername: "www.speedtest.net", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: [0000:0000:0000:0000:0000:ffff:5b63:9012], port: 20600, uuid: "09324ee6-1235-4793-bf9b-0da17a466a69", flow: "xtls-rprx-vision", tls: true, servername: "www.speedtest.net", network: "grpc"}
+  - {name: "[16495][DE][0][VLESS][None][ex", type: vless, server: [0000:0000:0000:0000:0000:ffff:5b63:7ddf], port: 2001, uuid: "61f2653c-0a4f-4278-ace4-d3bb946aa340", flow: "xtls-rprx-vision", tls: true, servername: "tgju.org", network: "grpc"}
+  - {name: "_", type: vless, server: [0000:0000:0000:0000:0000:ffff:5b63:9012], port: 20200, uuid: "94a67a9d-b27d-42f9-bee9-05de7203b998", flow: "xtls-rprx-vision", tls: true, servername: "www.speedtest.net", network: "grpc"}
+  - {name: "_", type: vless, server: [0000:0000:0000:0000:0000:ffff:5b63:9012], port: 20600, uuid: "09324ee6-1235-4793-bf9b-0da17a466a69", flow: "xtls-rprx-vision", tls: true, servername: "www.speedtest.net", network: "grpc"}
   - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: [0000:0000:0000:0000:0000:ffff:b9a2:e403], port: 2083, uuid: "f58356e6-33ef-4da4-89e6-c1c0b786abbb", tls: true, network: "grpc"}
   - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: [0000:0000:0000:0000:0000:ffff:c109:31df], port: 2053, uuid: "754b99f3-ecfd-4802-83f9-8c1be8bcecae", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: [0000:0000:0000:0000:0000:ffff:c1a8:902e], port: 443, uuid: "cdb38f5b-12c3-414b-eacd-a635dc633701", flow: "xtls-rprx-vision", tls: true, servername: "mega.io", network: "grpc"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRXRm", type: vless, server: [0000:0000:0000:0000:0000:ffff:c1a8:902e], port: 443, uuid: "cdb38f5b-12c3-414b-eacd-a635dc633701", flow: "xtls-rprx-vision", tls: true, servername: "mega.io", network: "grpc"}
   - {name: "__FR_1358_398KB_s_01", type: vless, server: 002.inc-electrocell-001-002.workers.dev, port: 443, uuid: "36a857e4-f3d4-43aa-8b90-d7da849da989", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 002.w4wl4v1cptky.workers.dev, port: 443, uuid: "72fc1188-430f-4a3c-a64e-af9023819899", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 005.inc-electrocell-001-005-803.workers.dev, port: 443, uuid: "1ef3cee6-4b96-424b-9b46-fdf01927581d", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 00999.20220420.pp.ua, port: 443, uuid: "e4cbe8b8-37db-4aaa-8469-b84f34c51ebc", tls: true, network: "ws"}
-  - {name: "4Nika-4030f5f150", type: vless, server: 00a70eg.il1.h1clayd.click, port: 443, uuid: "adc1bb9f-9685-49f9-9d21-9607268a2bf9", tls: true, network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 01-ir.nimhubnet.ir, port: 1001, uuid: "c11c9a87-ef2c-4329-adbc-3bcd8d3b4b05", flow: "xtls-rprx-vision", tls: true, servername: "myket.ir", network: "tcp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRXRm", type: vless, server: 01.cdnstream.win, port: 443, uuid: "14981b95-ceab-4f3a-a762-5aad1679cb53", tls: true, network: "xhttp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 010a2ecd62.salzivo.ir, port: 443, uuid: "62bcf711-1ea8-4001-b889-54c3e0d26e9e", tls: true, network: "tcp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 014.electrocellco-cf-014.workers.dev, port: 443, uuid: "203e82ed-a6b7-416a-b04e-ba8a20d8a0c4", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 01535bt.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "01535bt.us9.h1clayd.click", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 015a6d1b4320cc42.dlvds-p.musichubmel.ir, port: 5000, uuid: "393ecd31-51c2-407f-b590-c05c2323abfa", tls: true, network: "tcp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 017.electrocellco-cf-017.workers.dev, port: 443, uuid: "b74bbaca-8bbe-41e1-9af9-18d467836282", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 019.electrocellco-cf-019.workers.dev, port: 443, uuid: "94671f42-fdd3-4503-a3e6-bda4a2527560", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 01adaca48c7b018301adaca48c7b018301adaca48c7b0183.poeq.ir, port: 8080, uuid: "9a2ae733-250c-447f-9ef3-ab9c7bd97999", flow: "xtls-rprx-vision", tls: true, servername: "aparat.com", network: "xhttp"}
-  - {name: "TkZOaGNtbHVZUzB5WldRellXRXpORF", type: vless, server: 01deb3x.us17.h1clayd.shop, port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", flow: "xtls-rprx-vision", tls: true, servername: "01deb3x.us17.h1clayd.shop", network: "xhttp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 01df4097a832d04e.mbcloudynias.ir, port: 50567, uuid: "d7955f3f-dfa3-45a0-a3ef-9693df439a0f", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 002.w4wl4v1cptky.workers.dev, port: 443, uuid: "72fc1188-430f-4a3c-a64e-af9023819899", tls: true, network: "ws"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 005.inc-electrocell-001-005-803.workers.dev, port: 443, uuid: "1ef3cee6-4b96-424b-9b46-fdf01927581d", tls: true, network: "ws"}
+  - {name: "未知_070609044", type: vless, server: 00999.20220420.pp.ua, port: 443, uuid: "e4cbe8b8-37db-4aaa-8469-b84f34c51ebc", tls: true, network: "ws"}
+  - {name: "4FreeIran-1e00737417", type: vless, server: 00a70eg.il1.h1clayd.click, port: 443, uuid: "adc1bb9f-9685-49f9-9d21-9607268a2bf9", flow: "xtls-rprx-vision", tls: true, servername: "00a70eg.il1.h1clayd.click", network: "grpc"}
+  - {name: "VmtkMFZrMVhUa2hTV0d4VFYwWktVRm", type: vless, server: 01.cdnstream.win, port: 443, uuid: "14981b95-ceab-4f3a-a762-5aad1679cb53", tls: true, network: "xhttp"}
+  - {name: "Vm0wd2VFMUhSWGROVldSWVYwZDRWMV", type: vless, server: 010a2ecd62.salzivo.ir, port: 443, uuid: "62bcf711-1ea8-4001-b889-54c3e0d26e9e", tls: true, network: "tcp"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 014.electrocellco-cf-014.workers.dev, port: 443, uuid: "203e82ed-a6b7-416a-b04e-ba8a20d8a0c4", tls: true, network: "ws"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 01535bt.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "01535bt.us9.h1clayd.click", network: "grpc"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 017.electrocellco-cf-017.workers.dev, port: 443, uuid: "b74bbaca-8bbe-41e1-9af9-18d467836282", tls: true, network: "ws"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 019.electrocellco-cf-019.workers.dev, port: 443, uuid: "94671f42-fdd3-4503-a3e6-bda4a2527560", tls: true, network: "ws"}
+  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRXRm", type: vless, server: 01adaca48c7b018301adaca48c7b018301adaca48c7b0183.poeq.ir, port: 8080, uuid: "9a2ae733-250c-447f-9ef3-ab9c7bd97999", flow: "xtls-rprx-vision", tls: true, servername: "aparat.com", network: "xhttp"}
+  - {name: "___德国___vless___582", type: vless, server: 01deb3x.us17.h1clayd.shop, port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", flow: "xtls-rprx-vision", tls: true, servername: "01deb3x.us17.h1clayd.shop", network: "tcp"}
   - {name: "4Nika-97ef992b1a", type: vless, server: 020684g.us3.h1clayd.click, port: 443, uuid: "89424034-d8de-4173-98b6-ef0a85b8c98f", flow: "xtls-rprx-vision", tls: true, servername: "020684g.us3.h1clayd.click", network: "grpc"}
-  - {name: "__https___t.me_ConfigsDuke_VLE", type: vless, server: 020684g.us3.nodegate.club, port: 443, uuid: "2da4ad05-f029-43a1-927c-fa50b817f2b5", flow: "xtls-rprx-vision", tls: true, servername: "020684g.us3.nodegate.club", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 02104dg.es5.h1clayd.click, port: 443, uuid: "747db87a-0cf6-4ea7-ae6b-3293afe2cef6", flow: "xtls-rprx-vision", tls: true, servername: "02104dg.es5.h1clayd.click", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 02104dg.es7.h1clayd.click, port: 443, uuid: "88edfb30-a34b-41e1-a08f-985a93e3bc36", flow: "xtls-rprx-vision", tls: true, servername: "02104dg.es7.h1clayd.click", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 022xw1dmczg0c6165pcla6.tomborn69.workers.dev, port: 443, uuid: "5d4f5139-6965-42ed-8dba-fe3ef9fed7c1", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 025.electrocellco-cf-025.workers.dev, port: 2053, uuid: "0b93fd13-de5c-4ca5-8530-435bfa2a0955", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 026.electrocellco-cf-026.workers.dev, port: 443, uuid: "064059ce-23b9-45d3-953d-57d4c5092874", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 029.electrocellco-cf-029.workers.dev, port: 443, uuid: "4307e484-6c8b-46d0-9df4-8b3983ab27b4", tls: true, network: "ws"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 031c1bf3e9d44591.mechanicir.ir, port: 56625, uuid: "8ddb745a-2e59-4085-85b7-9284ac6bc535", flow: "xtls-rprx-vision", tls: true, servername: "icloud.com", network: "grpc"}
+  - {name: "4Sarina-d1fed6f0b4", type: vless, server: 020684g.us3.nodegate.club, port: 443, uuid: "2da4ad05-f029-43a1-927c-fa50b817f2b5", flow: "xtls-rprx-vision", tls: true, servername: "020684g.us3.nodegate.club", network: "grpc"}
+  - {name: "Vm0wd2VFMUdWWGhTV0doWVYwZDRWMW", type: vless, server: 02104dg.es5.h1clayd.click, port: 443, uuid: "747db87a-0cf6-4ea7-ae6b-3293afe2cef6", flow: "xtls-rprx-vision", tls: true, servername: "02104dg.es5.h1clayd.click", network: "grpc"}
+  - {name: "未知_120502170", type: vless, server: 022xw1dmczg0c6165pcla6.tomborn69.workers.dev, port: 443, uuid: "5d4f5139-6965-42ed-8dba-fe3ef9fed7c1", tls: true, network: "ws"}
+  - {name: "Vm0wd2VFMUdWWGhTV0doWVYwZDRWMW", type: vless, server: 025.electrocellco-cf-025.workers.dev, port: 2053, uuid: "0b93fd13-de5c-4ca5-8530-435bfa2a0955", tls: true, network: "ws"}
+  - {name: "Vm0wd2VFMUhSWGROVldoVVYwZG9WRl", type: vless, server: 026.electrocellco-cf-026.workers.dev, port: 443, uuid: "064059ce-23b9-45d3-953d-57d4c5092874", tls: true, network: "ws"}
+  - {name: "Vm0wd2QyVkZOVWRYV0d4VFYwZDRWMW", type: vless, server: 029.electrocellco-cf-029.workers.dev, port: 443, uuid: "4307e484-6c8b-46d0-9df4-8b3983ab27b4", tls: true, network: "ws"}
+  - {name: "@GozargahAzad___", type: vless, server: 031c1bf3e9d44591.mechanicir.ir, port: 56625, uuid: "8ddb745a-2e59-4085-85b7-9284ac6bc535", flow: "xtls-rprx-vision", tls: true, servername: "icloud.com", network: "grpc"}
   - {name: "未知_VLESS-803___free-nodes", type: vless, server: 033bc9be-tkyw00-tpda83-1lkbs.hk3.hyhuawei.com, port: 443, uuid: "5a4c13ae-6673-11ee-a149-f23c9164ca5d", flow: "xtls-rprx-vision", tls: true, servername: "updates.cdn-apple.com", network: "tcp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4WFlURndUMV", type: vless, server: 03e488t.es12.h1clayd.shop, port: 443, uuid: "c5470a56-1b9b-451c-b075-02c82ee4aa6c", flow: "xtls-rprx-vision", tls: true, servername: "03e488t.es12.h1clayd.shop", network: "tcp"}
+  - {name: "巴西_120502152", type: vless, server: 03e488t.es12.h1clayd.shop, port: 443, uuid: "c5470a56-1b9b-451c-b075-02c82ee4aa6c", flow: "xtls-rprx-vision", tls: true, servername: "03e488t.es12.h1clayd.shop", network: "tcp"}
   - {name: "__FR_2128_677KB_s_C002-260622_", type: vless, server: 0406.infinityconfig7.workers.dev, port: 2053, uuid: "d682c8f4-e719-577e-cbe9-2e5b00000001", tls: true, network: "ws"}
   - {name: "__FR_2268_723KB_s_B007-260618_", type: vless, server: 0406.infinityconfig7.workers.dev, port: 443, uuid: "d682c8f4-e719-577e-cbe9-2e5b00000000", tls: true, network: "ws"}
-  - {name: "4Nika-965a80ad61", type: vless, server: 04067dg.es4.h1clayd.click, port: 443, uuid: "0147d4ec-1a04-49f5-b4d2-b8ef2f58eb6e", flow: "xtls-rprx-vision", tls: true, servername: "04067dg.es4.h1clayd.click", network: "grpc"}
-  - {name: "TkV0cFlXNHRNemxrTkdSak1XTXlPUT", type: vless, server: 04535dt.us8.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "04535dt.us8.h1clayd.click", network: "tcp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 04535dt.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "04535dt.us9.h1clayd.click", network: "tcp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 04835d7.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "04835d7.us9.h1clayd.click", network: "xhttp"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 0487ddg.msk2.h1clayd.click, port: 443, uuid: "4670f60e-cd56-44cc-bc22-5e2b756d62e4", flow: "xtls-rprx-vision", tls: true, servername: "0487ddg.msk2.h1clayd.click", network: "grpc"}
-  - {name: "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV", type: vless, server: 049r0lwt.selqora.ir, port: 51595, uuid: "8f326645-c4c4-4749-ada1-a7255d8f1c81", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
-  - {name: "美国_120320893", type: vless, server: 04b51566-9333-492b-b680-8f80752411f9.fly.dev, port: 443, uuid: "996d5cc2-defd-b038-4728-6a450d1c373a", tls: true, network: "ws"}
-  - {name: "伊朗_120320082", type: vless, server: 053fcbd4ab1babc2.web.vipercloud.ir, port: 38780, uuid: "c224a3cc-e575-4212-9e4f-d85ec9f2085d", tls: true, network: "tcp"}
-  - {name: "4Nika-f32aa1bf43", type: vless, server: 054c07t.pl8.h1clayd.click, port: 443, uuid: "0147d4ec-1a04-49f5-b4d2-b8ef2f58eb6e", flow: "xtls-rprx-vision", tls: true, servername: "054c07t.pl8.h1clayd.click", network: "tcp"}
+  - {name: "[OpenRay]__XX-996", type: vless, server: 04067dg.es4.h1clayd.click, port: 443, uuid: "0147d4ec-1a04-49f5-b4d2-b8ef2f58eb6e", flow: "xtls-rprx-vision", tls: true, servername: "04067dg.es4.h1clayd.click", network: "grpc"}
+  - {name: "US美国(mibei77.com_米贝节点分享)", type: vless, server: 04535dt.us8.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "04535dt.us8.h1clayd.click", network: "tcp"}
+  - {name: "___土耳其___vless___63", type: vless, server: 04535dt.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "04535dt.us9.h1clayd.click", network: "tcp"}
+  - {name: "Vm0wd2VFMUdWWGhTV0doWVYwZDRWMW", type: vless, server: 04835d7.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "04835d7.us9.h1clayd.click", network: "xhttp"}
+  - {name: "Vm0wd2VFMUdWWGhTV0doWVYwZDRWMW", type: vless, server: 0487ddg.msk2.h1clayd.click, port: 443, uuid: "4670f60e-cd56-44cc-bc22-5e2b756d62e4", flow: "xtls-rprx-vision", tls: true, servername: "0487ddg.msk2.h1clayd.click", network: "grpc"}
+  - {name: "@filembad", type: vless, server: 049r0lwt.selqora.ir, port: 51595, uuid: "8f326645-c4c4-4749-ada1-a7255d8f1c81", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
+  - {name: "美国_1205023529", type: vless, server: 04b51566-9333-492b-b680-8f80752411f9.fly.dev, port: 443, uuid: "996d5cc2-defd-b038-4728-6a450d1c373a", tls: true, network: "ws"}
+  - {name: "伊朗_120502087", type: vless, server: 053fcbd4ab1babc2.web.vipercloud.ir, port: 38780, uuid: "c224a3cc-e575-4212-9e4f-d85ec9f2085d", tls: true, network: "tcp"}
   - {name: "Vm0xMFUxRXhXWGxWYmxKVlltczFWbG", type: vless, server: 0557bet.de22.h1clayd.click, port: 443, uuid: "a42e1f76-fcab-45f1-bd04-22cf0d967f43", flow: "xtls-rprx-vision", tls: true, servername: "0557bet.de22.h1clayd.click", network: "tcp"}
   - {name: "4FreeIran-8e4fc3e8f3", type: vless, server: 0592efg.us8.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "0592efg.us8.h1clayd.click", network: "grpc"}
   - {name: "___土耳其___vless___53", type: vless, server: 0592efg.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "0592efg.us9.h1clayd.click", network: "grpc"}
@@ -72,16 +67,16 @@ proxies:
   - {name: "0709-mrs.kovira2.ir_2083", type: vless, server: 0709-mrs.kovira2.ir, port: 2083, uuid: "6d6b93ee-10f2-47fa-a0b1-414d14f42a92", flow: "xtls-rprx-vision", tls: true, servername: "www.google.com", network: "tcp"}
   - {name: "XX", type: vless, server: 0710-bbb.kovira2.ir, port: 2053, uuid: "6d6b93ee-10f2-47fa-a0b1-414d14f42a92", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "grpc"}
   - {name: "XX", type: vless, server: 0710-bbb.kovira2.ir, port: 2083, uuid: "6d6b93ee-10f2-47fa-a0b1-414d14f42a92", flow: "xtls-rprx-vision", tls: true, servername: "www.google.com", network: "tcp"}
-  - {name: "@v2FreeHub", type: vless, server: 079b6et.ee5.h1clayd.shop, port: 443, uuid: "73ebb72a-e2a8-44c8-a0e3-938740a4f578", flow: "xtls-rprx-vision", tls: true, servername: "079b6et.ee5.h1clayd.shop", network: "tcp"}
+  - {name: "___t.me_rghoddoosi_رسول_قدوسی_", type: vless, server: 079b6et.ee5.h1clayd.shop, port: 443, uuid: "73ebb72a-e2a8-44c8-a0e3-938740a4f578", tls: true, network: "tcp"}
   - {name: "080f2d83dbd8fefe.jobwebs.ir_50", type: vless, server: 080f2d83dbd8fefe.jobwebs.ir, port: 50567, uuid: "70cde8b3-4e69-4a82-9188-0262924ae8c6", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
   - {name: "Vm0wd2QyUXlWa1pOVlZwUFZsZFNWVm", type: vless, server: 08183979-836e-ac85-15db-8a5a48eae531-production-abf6.up.railway.app, port: 443, uuid: "88888888-8888-8888-8888-888888888888", tls: true, network: "ws"}
+  - {name: "[OpenRay]__XX-1567", type: vless, server: 084g2coae.sg-node.552213.xyz, port: 20000, uuid: "a7c5d30b-ce9b-4e34-b5cb-66f8308790ef", flow: "xtls-rprx-vision", tls: true, servername: "drive.a1call.me", network: "tcp"}
   - {name: "Vm0xMFUxRXhXWGxWYmxKVlltczFWbG", type: vless, server: 0892etg.us9.h1clayd.click, port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", flow: "xtls-rprx-vision", tls: true, servername: "0892etg.us9.h1clayd.click", network: "tcp"}
   - {name: "Vm0weE1HRXdNVWRYV0dST1ZsZG9WbG", type: vless, server: 08e117t.nl11.h1clayd.click, port: 443, uuid: "457a984c-8012-4e91-a1b6-fa433a9594c2", flow: "xtls-rprx-vision", tls: true, servername: "08e117t.nl11.h1clayd.click", network: "tcp"}
   - {name: "OEorSHFmQ2ZoNm9nUjJWeWJXRnVlU0", type: vless, server: 08e4.noirex.ir, port: 443, uuid: "2e0cb375-a5f3-4536-bcbc-6504fc5e79e4", tls: true, network: "xhttp"}
   - {name: "Vm0wd2VHUXhVWGxWV0doVVlteEtXRm", type: vless, server: 08zf00ehufls.4dzddne7u9zs.workers.dev, port: 443, uuid: "50414e45-4c5f-5a45-5553-d332589b5b2d", tls: true, network: "ws"}
   - {name: "Vm0xMGEwMUhTWGhTV0d4WFlUSm9WRm", type: vless, server: 0916.globalingredients.pe, port: 2053, uuid: "00e82199-4878-49f0-b4b0-0e0eb13921f4", tls: true, network: "grpc"}
   - {name: "_Join_Telegram_@Farah_VPN_", type: vless, server: 09303582303.ddns.net, port: 443, uuid: "7d3b945d-0f23-4719-9fae-50033251e2fd", tls: true, network: "ws"}
-  - {name: "___Russia_-_St_Petersburg___09", type: vless, server: 099eacg.pl7.h1clayd.click, port: 443, uuid: "0ab79099-18de-467b-90ff-6ae8ccf7291c", flow: "xtls-rprx-vision", tls: true, servername: "099eacg.pl7.h1clayd.click", network: "grpc"}
   - {name: "[0_0_0_0_0_ffff_05b5_1743]_443", type: vless, server: [0:0:0:0:0:ffff:05b5:1743], port: 443, uuid: "I_Love__SSHMax_b716c16", tls: true, network: "grpc"}
   - {name: "[0_0_0_0_0_ffff_05fc_17ad]_443", type: vless, server: [0:0:0:0:0:ffff:05fc:17ad], port: 443, uuid: "I_Love__SSHMax_86349d6", tls: true, network: "grpc"}
   - {name: "[0_0_0_0_0_ffff_2d59_37bc]_443", type: vless, server: [0:0:0:0:0:ffff:2d59:37bc], port: 443, uuid: "I_Love__SSHMax_8214e3c", tls: true, network: "grpc"}
@@ -92,30 +87,31 @@ proxies:
   - {name: "___Cyprus_-_Unknown___0a4ba9g.", type: vless, server: 0a4ba9g.fi17.h1clayd.shop, port: 443, uuid: "9de40432-8f2d-48ed-a140-2ca7d35ccdba", flow: "xtls-rprx-vision", tls: true, servername: "0a4ba9g.fi17.h1clayd.shop", network: "grpc"}
   - {name: "Vm0wd2VFMUZOVWRUYms1WFYwZG9WbF", type: vless, server: 0a6b0c0a.expressvpnfree021-4j0.pages.dev, port: 443, uuid: "7b0cd783-4d2a-4d4a-a1bb-66a98e3a85cb", tls: true, network: "ws"}
   - {name: "4Mohsen-6bdc8c9f16", type: vless, server: 0ae841g.ee3.h1clayd.click, port: 443, uuid: "89424034-d8de-4173-98b6-ef0a85b8c98f", flow: "xtls-rprx-vision", tls: true, servername: "0ae841g.ee3.h1clayd.click", network: "grpc"}
-  - {name: "__https___t.me_ConfigsDuke_VLE", type: vless, server: 0ae841g.ee3.hopnode.icu, port: 443, uuid: "2da4ad05-f029-43a1-927c-fa50b817f2b5", flow: "xtls-rprx-vision", tls: true, servername: "0ae841g.ee3.hopnode.icu", network: "grpc"}
+  - {name: "4Sarina-053a0eded3", type: vless, server: 0ae841g.ee3.hopnode.icu, port: 443, uuid: "2da4ad05-f029-43a1-927c-fa50b817f2b5", flow: "xtls-rprx-vision", tls: true, servername: "0ae841g.ee3.hopnode.icu", network: "grpc"}
+  - {name: "ProxyRift_1993", type: vless, server: 0b25ddt.pl18.nodegate.club, port: 443, uuid: "5277afc8-abb3-4e87-9df6-b4f11fcb9311", flow: "xtls-rprx-vision", tls: true, servername: "0b25ddt.pl18.nodegate.club", network: "tcp"}
   - {name: "0b889c24f5229843.mechanicir.ir", type: vless, server: 0b889c24f5229843.mechanicir.ir, port: 56625, uuid: "3b4529e8-9c14-4541-8388-fe90d737baeb", flow: "xtls-rprx-vision", tls: true, servername: "icloud.com", network: "grpc"}
-  - {name: "4Jadi-0c288d6b1c", type: vless, server: 0d0f87t.pl9.h1clayd.click, port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", flow: "xtls-rprx-vision", tls: true, servername: "0d0f87t.pl9.h1clayd.click", network: "tcp"}
-  - {name: "伊朗_120320083", type: vless, server: 0d306ceea4e58da7.web.vipercloud.ir, port: 22280, uuid: "c224a3cc-e575-4212-9e4f-d85ec9f2085d", tls: true, network: "tcp"}
+  - {name: "qol_173", type: vless, server: 0d0f87t.pl9.h1clayd.click, port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", flow: "xtls-rprx-vision", tls: true, servername: "0d0f87t.pl9.h1clayd.click", network: "tcp"}
+  - {name: "伊朗_120502088", type: vless, server: 0d306ceea4e58da7.web.vipercloud.ir, port: 22280, uuid: "c224a3cc-e575-4212-9e4f-d85ec9f2085d", tls: true, network: "tcp"}
   - {name: "VmpKMGFtVkZOVWhUYTJoVlYwaENWbF", type: vless, server: 0d3705e9-ba7e-4851-bc32-0719a1866d1b.d9fa5a0f-9b07-4fca-9dd6-8ac47d83c708.byteprivatelink.com, port: 443, uuid: "66d0b230-3b09-421d-be15-ad2e27a90c00", flow: "xtls-rprx-vision", tls: true, servername: "live.douyin.com", network: "tcp"}
   - {name: "4Jadi-4b7ae2c3cc", type: vless, server: 0e05f970-tki800-traezq-1t5n1.hk2.hyhuawei.com, port: 443, uuid: "ea800f9e-ca6c-11ef-8e74-f23c913c8d2b", flow: "xtls-rprx-vision", tls: true, servername: "download.windowsupdate.com", network: "tcp"}
   - {name: "0e806ccdc7a782a3.instasup.ir_2", type: vless, server: 0e806ccdc7a782a3.instasup.ir, port: 2003, uuid: "b1f87df1-7527-44d1-b353-77dc829c6ef2", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
-  - {name: "德国_120320471", type: vless, server: 0ef47cx.se4.h1clayd.click, port: 443, uuid: "f15a2e25-6859-4bcc-b4c4-a14bb8ae0fbb", flow: "xtls-rprx-vision", tls: true, servername: "0ef47cx.se4.h1clayd.click", network: "xhttp"}
-  - {name: "香港_120320014", type: vless, server: 0f82a87b-tovmo0-tou0p4-1ji20.hk2.hyhuawei.com, port: 443, uuid: "b7f20af6-7523-11f1-a6a1-f23c913c8d2b", tls: true, network: "tcp"}
+  - {name: "德国_120502461", type: vless, server: 0ef47cx.se4.h1clayd.click, port: 443, uuid: "f15a2e25-6859-4bcc-b4c4-a14bb8ae0fbb", flow: "xtls-rprx-vision", tls: true, servername: "0ef47cx.se4.h1clayd.click", network: "xhttp"}
+  - {name: "香港_120502018", type: vless, server: 0f82a87b-tovmo0-tou0p4-1ji20.hk2.hyhuawei.com, port: 443, uuid: "b7f20af6-7523-11f1-a6a1-f23c913c8d2b", tls: true, network: "tcp"}
   - {name: "Vm0xMGFtUXdOVlpOVldoVVYwaENWVm", type: vless, server: 0ff0d7g.de13.h1clayd.click, port: 443, uuid: "fafc7c16-f890-45ee-a856-02df225172dd", flow: "xtls-rprx-vision", tls: true, servername: "0ff0d7g.de13.h1clayd.click", network: "grpc"}
   - {name: "Vm0xd1QyUXhTblJXYmtwUVZsWmFWbF", type: vless, server: 0lzw35eluyys.56zv22emuags.workers.dev, port: 443, uuid: "50414e45-4c5f-5a45-5553-9df80d553692", tls: true, network: "ws"}
   - {name: "Vm14V2EyUnJNVmRTYkdoV1ltdGFWVm", type: vless, server: 0n0w5jre3ro-p4vmk-dilf-3hcr9u9fc.talumy147.workers.dev, port: 443, uuid: "cbb2d3b3-9164-46cc-84f9-82722fbf1353", tls: true, network: "ws"}
-  - {name: "未知_1203201887", type: vless, server: 0nlysms.ir, port: 443, uuid: "cf39fab0-bb85-42cb-9945-2ad69d78e575", tls: true, network: "ws"}
+  - {name: "未知_120502243", type: vless, server: 0nlysms.ir, port: 443, uuid: "cf39fab0-bb85-42cb-9945-2ad69d78e575", tls: true, network: "ws"}
   - {name: "0488_____Unknown___VLESS___TG_", type: vless, server: 0ru84.tcpdoor.net, port: 443, uuid: "0f6c83bc-34ba-4ca1-96e6-08b3620cbce5", flow: "xtls-rprx-vision", tls: true, servername: "0ru84.tcpdoor.net", network: "tcp"}
   - {name: "[6504][US][0][VLESS][None][ext", type: vless, server: 0vgx63a3.helpower.ir, port: 8443, uuid: "29758bab-b53f-49a5-9aca-2ebf4f5c2f96", flow: "xtls-rprx-vision", tls: true, servername: "www.samsung.com", network: "tcp"}
-  - {name: "未知_1203201705", type: vless, server: 0wznu8e3ut0s.q2znzkeiurys.workers.dev, port: 8443, uuid: "50414e45-4c5f-5a45-5553-f277a169a331", tls: true, network: "ws"}
+  - {name: "未知_1205022382", type: vless, server: 0wznu8e3ut0s.q2znzkeiurys.workers.dev, port: 8443, uuid: "50414e45-4c5f-5a45-5553-f277a169a331", tls: true, network: "ws"}
   - {name: "VlZWV1UySkhTa2xWYldoVVRUQndNbG", type: vless, server: 1-3mob.uiapp.shop, port: 443, uuid: "63a45bd0-02f3-4a0a-97c8-6b043bfe59bf", tls: true, network: "tcp"}
   - {name: "香港_072205011", type: vless, server: 1-hk.ap.ku-ke.cc, port: 2000, uuid: "680c97a6-141d-49a8-9407-a6dc71deae04", flow: "xtls-rprx-vision", tls: true, servername: "cdn.jsdelivr.net", network: "tcp"}
   - {name: "香港_072205012", type: vless, server: 1-hk.ap.ku-ke.cc, port: 2001, uuid: "680c97a6-141d-49a8-9407-a6dc71deae04", flow: "xtls-rprx-vision", tls: true, servername: "fonts.gstatic.com", network: "tcp"}
   - {name: "VDBWdmNsTklTWFpSTWxwdlRqRldibF", type: vless, server: 1-jp.ap.ku-ke.cc, port: 443, uuid: "d03c34c3-98fa-42ff-80a8-6ea1d0b24ac9", flow: "xtls-rprx-vision", tls: true, servername: "cdn.jsdelivr.net", network: "tcp"}
-  - {name: "未知_1203201204", type: vless, server: 1.0.0.0, port: 443, uuid: "c07fef7d-e8d2-42fe-b977-50e368f18293", tls: true, network: "ws"}
+  - {name: "未知_1205021879", type: vless, server: 1.0.0.0, port: 443, uuid: "c07fef7d-e8d2-42fe-b977-50e368f18293", tls: true, network: "ws"}
   - {name: "__关注TG频道@flymaf_118", type: vless, server: 1.0.0.2, port: 443, uuid: "68eee13f-1a7a-4761-b71e-83b997eeccf9", tls: true, network: "ws"}
   - {name: "US美国(mibei77.com_米贝节点分享)", type: vless, server: 1.02o.ccwu.cc, port: 443, uuid: "ec7b8366-7003-4363-802a-9a08494ffc40", tls: true, network: "xhttp"}
-  - {name: "未知_120320529", type: vless, server: 1.1.1.0, port: 443, uuid: "3ead7294-b782-42e4-968c-f93ce3bfbdd6", tls: true, network: "ws"}
+  - {name: "未知_1205021228", type: vless, server: 1.1.1.0, port: 443, uuid: "3ead7294-b782-42e4-968c-f93ce3bfbdd6", tls: true, network: "ws"}
   - {name: "VlVkdk1WRlhVbkZUYm14YVYwZDRiVm", type: vless, server: 1.1.1.1, port: 2053, uuid: "0d974d97-fc0f-4e31-9f86-d4972c37b565", tls: true, network: "xhttp"}
   - {name: "1.1.1.1_443", type: vless, server: 1.1.1.1, port: 443, uuid: "ba7556ea-2e96-4463-a6f2-f2ab3579a653", tls: true, network: "ws"}
   - {name: "AutoAiVPN6190293", type: vless, server: 1.1.1.1, port: 442, uuid: "00000000-0000-0000-0000-000000000000", tls: true, network: "ws"}
@@ -133,7 +129,7 @@ proxies:
   - {name: "US美国(mibei77.com_米贝节点分享)", type: vless, server: 1.55-p1.kdns.fr, port: 443, uuid: "8b10a8a5-3761-4e56-ada9-f1b989c47fde", tls: true, network: "grpc"}
   - {name: "[1512][HK][0][VLESS][None][ext", type: vless, server: 1.65.209.123, port: 443, uuid: "06e4425e-a8cb-4b63-929f-2105604ab0a9", tls: true, network: "ws"}
   - {name: "8J_MkCBDbG91ZGZsYXJlIHwgMS44", type: vless, server: 1.8, port: 443, uuid: "30e9c5c8-ed28-4cd9-b008-dc67277f8b02", tls: true, network: "ws"}
-  - {name: "美国_120320421", type: vless, server: 1.bmi.ir.asopardaz.ir, port: 443, uuid: "ce71b8c2-54a4-4dd0-b780-a4521b16f2ff", flow: "xtls-rprx-vision", tls: true, servername: "timeline.www.cloudflare.com", network: "tcp"}
+  - {name: "美国_120502769", type: vless, server: 1.bmi.ir.asopardaz.ir, port: 443, uuid: "ce71b8c2-54a4-4dd0-b780-a4521b16f2fc", flow: "xtls-rprx-vision", tls: true, servername: "www.sony.com", network: "xhttp"}
   - {name: "NEtpYW4tMTk0OWIwYWViYg__", type: vless, server: 1.canconnecction.com, port: 443, uuid: "e7e8f531-d60e-4a78-ad15-c63a01b425b8", flow: "xtls-rprx-vision", tls: true, servername: "1.canconnecction.com", network: "tcp"}
   - {name: "@npv_vpn11", type: vless, server: 1.cdnconn.com, port: 23335, uuid: "e384913f-8863-47b4-8858-a84b68abb4a6", flow: "xtls-rprx-vision", tls: true, servername: "icloud.com", network: "tcp"}
   - {name: "@@proxy_kafee", type: vless, server: 1.clloudflare.ir, port: 443, uuid: "81039c91-36e5-4110-800a-039677802815", tls: true, network: "ws"}
@@ -141,11 +137,10 @@ proxies:
   - {name: "4FreeIran-d386865250", type: vless, server: 1.ez-b5f226.workers.dev, port: 443, uuid: "a120d57e-f5c3-46c0-bb72-c84c025523e3", tls: true, network: "ws"}
   - {name: "___France_-_Vélizy-Villacoubla", type: vless, server: 1.frconnectiusmeow.com, port: 443, uuid: "e7e8f531-d60e-4a78-ad15-c63a01b425b8", flow: "xtls-rprx-vision", tls: true, servername: "1.frconnectiusmeow.com", network: "tcp"}
   - {name: "djJnbyB8IPCfh6zwn4enIEdCIHwgVk", type: vless, server: 1.geconnecction.com, port: 443, uuid: "d7edbdf0-11b5-4032-b9c9-3e3fc907fe4f", flow: "xtls-rprx-vision", tls: true, servername: "1.geconnecction.com", network: "tcp"}
-  - {name: "未知_1203201043", type: vless, server: 1.i0-4.De5.nEt, port: 443, uuid: "62e499fe-458e-47da-a0c8-cae69144ebe9", tls: true, network: "ws"}
+  - {name: "未知_1205021407", type: vless, server: 1.i0-4.De5.nEt, port: 443, uuid: "62e499fe-458e-47da-a0c8-cae69144ebe9", tls: true, network: "ws"}
   - {name: "8J_MkCBDbG91ZGZsYXJlIHwgMS5pMC", type: vless, server: 1.i0-4.de5.net, port: 443, uuid: "62e499fe-458e-47da-a0c8-cae69144ebe9", tls: true, network: "ws"}
   - {name: "__", type: vless, server: 1.iranazizm.com, port: 8443, uuid: "45ab962c-0e61-464b-ddc6-5fdd7338398f", tls: true, network: "xhttp"}
   - {name: "@i10VPN", type: vless, server: 1.kkcweb.ir, port: 443, uuid: "c805b05e-339d-40e0-8787-432d97a27345", tls: true, network: "ws"}
-  - {name: "1.lapis-lazuli.tech_443", type: vless, server: 1.lapis-lazuli.tech, port: 443, uuid: "0dd339d3-0b51-4582-94ec-ffd2397be1ab", flow: "xtls-rprx-vision", tls: true, servername: "www.samsung.com", network: "tcp"}
   - {name: "VkxFU1MtMS5uZXh0Lndlc3RsYXcuY2", type: vless, server: 1.next.westlaw.com, port: 8443, uuid: "24b04275-3faf-49dc-995a-916433bce6a9", tls: true, network: "xhttp"}
   - {name: "___Japan_-_Unknown___1.ppap.a1", type: vless, server: 1.ppap.a1.zjs.ppt.998.kfc-520.com, port: 10002, uuid: "8cb0c4fb-03ee-35b8-a47b-cd1d7e76dfd3", flow: "xtls-rprx-vision", tls: true, servername: "www.nvidia.com", network: "tcp"}
   - {name: "Pj5AdjJyYXlfY29uZmlnc19wb29s", type: vless, server: 1.rmgyvpn.rest, port: 443, uuid: "98262dbd-3606-437b-b12e-3f38ca62522f", tls: true, network: "ws"}
@@ -158,9 +153,9 @@ proxies:
   - {name: "香港_072704160", type: vless, server: 1.sdwan.realm-sync.com, port: 60776, uuid: "8faf6e38-0531-4d63-91f0-2aba5b9ff864", flow: "xtls-rprx-vision", tls: true, servername: "swcdn.apple.com", network: "tcp"}
   - {name: "1.seysisi.ir_443", type: vless, server: 1.seysisi.ir, port: 443, uuid: "cbb4d9c9-6a8f-4acc-9aa1-2974015e0279", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
   - {name: "AutoAiVPN2908907", type: vless, server: 1.tiiirammiissmire.ir, port: 2085, uuid: "a16cb10a-0e86-4846-b929-e688e655cad6", tls: true, network: "tcp"}
-  - {name: "[33904][UnResolvedDomains][0][", type: vless, server: 1.tls.fastly.veraspeed.ir, port: 443, uuid: "cbcf2255-6d66-4039-b7d6-c10d6ffc99e7", tls: true, network: "tcp"}
+  - {name: "@filembad", type: vless, server: 1.tls.fastly.veraspeed.ir, port: 443, uuid: "891710f4-45f3-41b1-99a6-6f1510f83c10", tls: true, network: "ws"}
   - {name: "1.tstbarber.ir_443", type: vless, server: 1.tstbarber.ir, port: 443, uuid: "cbb4d9c9-6a8f-4acc-9aa1-2974015e0279", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
-  - {name: "@Alirewa-1767", type: vless, server: 1.windscribe.cam, port: 2053, uuid: "5d597030-946b-4d8a-8029-a11ca16a8fef", tls: true, network: "grpc"}
+  - {name: "@Alirewa-1814", type: vless, server: 1.windscribe.cam, port: 2053, uuid: "5d597030-946b-4d8a-8029-a11ca16a8fef", tls: true, network: "grpc"}
   - {name: "[17908][UnResolvedDomains][0][", type: vless, server: 1.windscribe.cam, port: 2087, uuid: "6e643b53-f30a-443d-a069-c5826f365403", tls: true, network: "ws"}
   - {name: "10.10.34.36_2083", type: vless, server: 10.10.34.36, port: 2083, uuid: "ffcceeec-28e2-4117-aa24-7da55f88711f", tls: true, network: "ws"}
   - {name: "10.10.34.36_22000", type: vless, server: 10.10.34.36, port: 22000, uuid: "c50b50c9-6868-4231-859a-691da85a2e60", flow: "xtls-rprx-vision", tls: true, servername: "www.yahoo.com", network: "tcp"}
@@ -184,7 +179,7 @@ proxies:
   - {name: "[41331][HK][0][VLESS][None][ex", type: vless, server: 101.32.15.176, port: 443, uuid: "ee6774c0-9b19-4ff1-8b30-2da4b71977e2", tls: true, network: "ws"}
   - {name: "baidu365.org_机场推荐____新加坡_03", type: vless, server: 101.32.169.108, port: 443, uuid: "495c7195-85b8-498a-bf20-2ea9ce9175b5", tls: true, network: "ws"}
   - {name: "___Ho_Chi_Minh_City__VN___Tenc", type: vless, server: 101.32.74.224, port: 12817, uuid: "03d73bc8-01a9-46a7-90b9-3d27065ed328", tls: true, network: "ws"}
-  - {name: "新加坡_120320015", type: vless, server: 101.33.45.201, port: 54321, uuid: "03d73bc8-01a9-46a7-90b9-3d27065ed328", tls: true, network: "ws"}
+  - {name: "新加坡_120502015", type: vless, server: 101.33.45.201, port: 54321, uuid: "03d73bc8-01a9-46a7-90b9-3d27065ed328", tls: true, network: "ws"}
   - {name: "___Singapore___Tencent_Buildin", type: vless, server: 101.33.80.58, port: 8443, uuid: "8344360f-0349-4784-a19f-33fd92e89389", tls: true, network: "ws"}
   - {name: "___HK_香港_67", type: vless, server: 101.36.118.159, port: 9988, uuid: "2cd6ed0f-636e-4e6c-9449-5a263d7a0fa5", tls: true, network: "ws"}
   - {name: "TW_TG@danfeng_chat", type: vless, server: 101.47.76.154, port: 443, uuid: "26524cce-d514-4014-a426-365fb266a14d", tls: true, network: "ws"}
@@ -192,7 +187,6 @@ proxies:
   - {name: "___机场推荐_dafei.de_香港_35", type: vless, server: 101.79.165.113, port: 443, uuid: "4c642cae-1a6d-4e51-a1c3-fa5892437aa3", tls: true, network: "ws"}
   - {name: "美国_070609316", type: vless, server: 101reel.com, port: 443, uuid: "b55ec078-3b17-4ed1-a697-71f464cdcaaa", tls: true, network: "ws"}
   - {name: "美国_0706092081", type: vless, server: 102.129.165.116, port: 443, uuid: "a6a2d661-0ddf-5df2-b3c8-c039115c1304", tls: true, network: "ws"}
-  - {name: "美国_1203203420", type: vless, server: 102.129.165.81, port: 48905, uuid: "3e4d70e5-7ec9-48f9-a4e0-48c44c6063fd", flow: "xtls-rprx-vision", tls: true, servername: "gaming.radeon.com", network: "tcp"}
   - {name: "G-Core", type: vless, server: 102.130.69.141, port: 443, uuid: "0603385b-2d6f-4bfb-8f26-d26dbc85878d", tls: true, network: "ws"}
   - {name: "南非_070609019", type: vless, server: 102.132.188.168, port: 8880, uuid: "fab7bf9c-ddb9-4563-8a04-fb01ce6c0fbf", tls: true, network: "ws"}
   - {name: "B_-____JP_10_TG__@nodpai", type: vless, server: 102.134.48.83, port: 443, uuid: "ce069292-c8bf-40dd-a6b1-87818a1e64e9", tls: true, network: "ws"}
@@ -228,11 +222,9 @@ proxies:
   - {name: "4Nika-5f807083b7", type: vless, server: 103.106.229.177, port: 21004, uuid: "67952583-8572-42e1-943d-0602794f885b", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "raw"}
   - {name: "[20917][SG][0][VLESS][None][ex", type: vless, server: 103.106.229.190, port: 19261, uuid: "814bd064-544d-4255-a070-5705c03f6da9", flow: "xtls-rprx-vision", tls: true, servername: "www.apple.com", network: "tcp"}
   - {name: "68.____Singapore", type: vless, server: 103.106.229.236, port: 443, uuid: "454431fc-71e2-42b1-b375-5b55dd06666a", flow: "xtls-rprx-vision", tls: true, servername: "sg.monkora.org", network: "tcp"}
-  - {name: "@v2FreeHub", type: vless, server: 103.106.229.37, port: 21001, uuid: "41b1c169-5905-4d98-b6a6-56896c25737c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
-  - {name: "@v2FreeHub", type: vless, server: 103.106.229.37, port: 21002, uuid: "41b1c169-5905-4d98-b6a6-56896c25737c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
-  - {name: "@v2FreeHub", type: vless, server: 103.106.229.37, port: 21003, uuid: "41b1c169-5905-4d98-b6a6-56896c25737c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
-  - {name: "@v2FreeHub", type: vless, server: 103.106.229.37, port: 21004, uuid: "41b1c169-5905-4d98-b6a6-56896c25737c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
-  - {name: "Channel_id__@ShadowProxy66-137", type: vless, server: 103.107.53.42, port: 443, uuid: "fa45096d-bed0-ad80-c773-23c30000001b", tls: true, network: "ws"}
+  - {name: "AutoAiVPN2166853", type: vless, server: 103.106.229.37, port: 21001, uuid: "41b1c169-5905-4d98-b6a6-56896c25737c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
+  - {name: "AutoAiVPN2202157", type: vless, server: 103.106.229.37, port: 21003, uuid: "41b1c169-5905-4d98-b6a6-56896c25737c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
+  - {name: "泰国_120502001", type: vless, server: 103.107.53.42, port: 443, uuid: "495c7195-85b8-498a-bf20-2ea9ce9175b5", tls: true, network: "ws"}
   - {name: "__DE_2902_@Surfboardv2ray", type: vless, server: 103.109.234.113, port: 443, uuid: "b5ca5ab3-8cbc-4ac3-89da-9cd360589ecb", flow: "xtls-rprx-vision", tls: true, servername: "api.getsavesafe.space", network: "xhttp"}
   - {name: "___Germany____105", type: vless, server: 103.109.234.117, port: 2053, uuid: "45fa3af5-f92c-4aac-97e5-a1733687d10b", flow: "xtls-rprx-vision", tls: true, servername: "google.com", network: "xhttp"}
   - {name: "___Germany_-_Frankfurt_am_Main", type: vless, server: 103.109.234.123, port: 443, uuid: "1dd20ca0-b92d-4d2c-97b4-9e5bf28fd7ff", flow: "xtls-rprx-vision", tls: true, servername: "germ.bober.ac", network: "tcp"}
@@ -251,26 +243,26 @@ proxies:
   - {name: "___Germany_-_Frankfurt_am_Main", type: vless, server: 103.109.234.9, port: 8443, uuid: "932fbc77-4dff-4607-8b69-50d6580331a3", flow: "xtls-rprx-vision", tls: true, servername: "ign.com", network: "tcp"}
   - {name: "___美国___USA", type: vless, server: 103.11.76.116, port: 443, uuid: "62b94836-6a13-433f-958c-f40362e9c272", tls: true, network: "ws"}
   - {name: "5117______USA___VLESS_____YT__", type: vless, server: 103.11.76.162, port: 443, uuid: "8d42d29a-ed53-4684-a9ff-6b33826149de", tls: true, network: "ws"}
-  - {name: "澳大利亚_120320012", type: vless, server: 103.11.78.211, port: 8443, uuid: "3305c285-8d55-4f52-a3b0-2a582f5ffd59", tls: true, network: "ws"}
-  - {name: "澳大利亚_120320015", type: vless, server: 103.11.78.25, port: 443, uuid: "b782eda8-7846-437c-ab93-07c3476c2887", tls: true, network: "ws"}
+  - {name: "澳大利亚_120502012", type: vless, server: 103.11.78.211, port: 8443, uuid: "3305c285-8d55-4f52-a3b0-2a582f5ffd59", tls: true, network: "ws"}
+  - {name: "澳大利亚_120502015", type: vless, server: 103.11.78.25, port: 443, uuid: "b782eda8-7846-437c-ab93-07c3476c2887", tls: true, network: "ws"}
   - {name: "孟加拉国_072020001", type: vless, server: 103.110.66.207, port: 443, uuid: "26524cce-d514-4014-a426-365fb266a14d", tls: true, network: "ws"}
-  - {name: "___印度___vless___11", type: vless, server: 103.111.114.136, port: 443, uuid: "555b35c4-30f9-40c6-a61a-7f53ab1bea45", flow: "xtls-rprx-vision", tls: true, servername: "videos.porsche.com", network: "tcp"}
+  - {name: "___印度___vless___20", type: vless, server: 103.111.114.136, port: 443, uuid: "555b35c4-30f9-40c6-a61a-7f53ab1bea45", flow: "xtls-rprx-vision", tls: true, servername: "videos.porsche.com", network: "tcp"}
   - {name: "___Netherlands_-_Amsterdam___1", type: vless, server: 103.112.69.208, port: 443, uuid: "40de6299-d792-4868-8a82-411ead0aa943", flow: "xtls-rprx-vision", tls: true, servername: "gateway.icloud.com", network: "tcp"}
   - {name: "_49@oneclickvpnkeys", type: vless, server: 103.112.70.124, port: 443, uuid: "a2415a12-3f92-4636-9823-9828d3ceb818", flow: "xtls-rprx-vision", tls: true, servername: "www.google.com", network: "tcp"}
   - {name: "___Netherlands_-_Amsterdam___1", type: vless, server: 103.112.70.45, port: 443, uuid: "f5cfeaf9-c7cd-4748-baf3-883ef3fb89a7", flow: "xtls-rprx-vision", tls: true, servername: "rtznl3.uni-plan.com", network: "tcp"}
   - {name: "103.112.71.172_7443", type: vless, server: 103.112.71.172, port: 7443, uuid: "0bef555b-b81f-41f4-a63b-f5707a303245", flow: "xtls-rprx-vision", tls: true, servername: "icloud.com", network: "tcp"}
   - {name: "103.112.71.228_443", type: vless, server: 103.112.71.228, port: 443, uuid: "665c11ef-4723-4396-a8a1-45d013e68e6b", tls: true, network: "tcp"}
   - {name: "__NL_3994_@Surfboardv2ray", type: vless, server: 103.112.71.83, port: 443, uuid: "f82332b2-dc8c-4196-ac12-f276e37e278a", flow: "xtls-rprx-vision", tls: true, servername: "/?BIA_TELEGRAM@leviconfigs_leviconfigs", network: "tcp"}
+  - {name: "___Netherlands_-_Amsterdam___1", type: vless, server: 103.112.71.85, port: 443, uuid: "f82332b2-dc8c-4196-ac12-f276e37e278a", flow: "xtls-rprx-vision", tls: true, servername: "test.bridge.anti-zapret.com", network: "tcp"}
   - {name: "0685______Russia___VLESS___TG_", type: vless, server: 103.113.68.85, port: 8443, uuid: "d5cbc1d3-5427-4b06-a095-9aa6726b095c", flow: "xtls-rprx-vision", tls: true, servername: "content.fasssst.ru", network: "tcp"}
   - {name: "_94@oneclickvpnkeys", type: vless, server: 103.113.70.30, port: 443, uuid: "93a20fae-54f4-4e25-93ef-995b3e52fc04", flow: "xtls-rprx-vision", tls: true, servername: "tradingview.com", network: "tcp"}
-  - {name: "泰国_120320002", type: vless, server: 103.114.201.154, port: 443, uuid: "495c7195-85b8-498a-bf20-2ea9ce9175b5", tls: true, network: "ws"}
-  - {name: "Channel_id__@ShadowProxy66-131", type: vless, server: 103.114.203.189, port: 443, uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec", tls: true, network: "ws"}
-  - {name: "HK_TG@danfeng_chat", type: vless, server: 103.115.109.227, port: 39738, uuid: "26524cce-d514-4014-a426-365fb266a14d", tls: true, network: "ws"}
+  - {name: "泰国_120502002", type: vless, server: 103.114.201.154, port: 443, uuid: "495c7195-85b8-498a-bf20-2ea9ce9175b5", tls: true, network: "ws"}
+  - {name: "zhuhai.uk___泰国_09", type: vless, server: 103.114.203.189, port: 443, uuid: "f520bd45-8e26-4a23-a227-2f91acb67928", tls: true, network: "ws"}
   - {name: "___Tokyo__JP___Baxet_Group___1", type: vless, server: 103.115.18.22, port: 8443, uuid: "3a2e03e2-90be-4037-9705-1abdc0d5424a", flow: "xtls-rprx-vision", tls: true, servername: "ign.dev", network: "tcp"}
   - {name: "__JP_52_460KB_s_F003-260618_01", type: vless, server: 103.115.18.54, port: 443, uuid: "d342d11e-d424-4583-b36e-524ab1f0afa4", tls: true, network: "ws"}
   - {name: "_30@oneclickvpnkeys", type: vless, server: 103.116.7.100, port: 443, uuid: "80e79dc0-ad8f-4008-a221-996252a6f15f", tls: true, network: "ws"}
   - {name: "__53@oneclickvpnkeys", type: vless, server: 103.116.7.103, port: 443, uuid: "ee6774c0-9b19-4ff1-8b30-2da4b71977e2", tls: true, network: "ws"}
-  - {name: "4FreeIran-06797ce2d2", type: vless, server: 103.116.7.10, port: 2053, uuid: "50414e45-4c5f-5a45-5553-9c45f3fee7fb", tls: true, network: "ws"}
+  - {name: "美国_120502857", type: vless, server: 103.116.7.10, port: 2053, uuid: "50414e45-4c5f-5a45-5553-9c45f3fee7fb", tls: true, network: "ws"}
   - {name: "日本(nodeshare.xyz免费节点)_7", type: vless, server: 103.116.7.133, port: 2083, uuid: "c797aa8a-c03d-48da-9ad4-c9774b14bed2", tls: true, network: "ws"}
   - {name: "___机场推荐_dafei.de_美国_113", type: vless, server: 103.116.7.138, port: 443, uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d", tls: true, network: "ws"}
   - {name: "NUKCROW", type: vless, server: 103.116.7.152, port: 2096, uuid: "0d89a36e-36bc-41d2-8bd3-bbd639991f29", tls: true, network: "ws"}
@@ -283,19 +275,20 @@ proxies:
   - {name: "vless_21197", type: vless, server: 103.116.7.18, port: 8443, uuid: "7b84db8b-65cd-4072-9c57-dadae303feec", tls: true, network: "ws"}
   - {name: "_", type: vless, server: 103.116.7.202, port: 2053, uuid: "8b562c77-fc99-4d25-9100-d8c0849cc9ff", tls: true, network: "ws"}
   - {name: "___[VL]_Германия__811___РосТун", type: vless, server: 103.116.7.21, port: 2087, uuid: "9d6104a5-fc6d-4fe6-95b7-80d8f699e09d", tls: true, network: "xhttp"}
-  - {name: "4Sarina-646bb7b64e", type: vless, server: 103.116.7.220, port: 2096, uuid: "40af9131-d540-448a-bc56-5bba147a1dc3", tls: true, network: "ws"}
+  - {name: "美国_1205021287", type: vless, server: 103.116.7.220, port: 2096, uuid: "40af9131-d540-448a-bc56-5bba147a1dc3", tls: true, network: "ws"}
   - {name: "_8@oneclickvpnkeys", type: vless, server: 103.116.7.230, port: 443, uuid: "ee6774c0-9b19-4ff1-8b30-2da4b71977e2", tls: true, network: "ws"}
   - {name: "__4@oneclickvpnkeys", type: vless, server: 103.116.7.235, port: 443, uuid: "ee6774c0-9b19-4ff1-8b30-2da4b71977e2", tls: true, network: "ws"}
   - {name: "美国_0727041388", type: vless, server: 103.116.7.238, port: 2096, uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d", tls: true, network: "ws"}
-  - {name: "美国_1203203452", type: vless, server: 103.116.7.246, port: 443, uuid: "50414e45-4c5f-5a45-5553-aaa41f0d0cbc", tls: true, network: "ws"}
+  - {name: "美国_1205022064", type: vless, server: 103.116.7.246, port: 443, uuid: "50414e45-4c5f-5a45-5553-aaa41f0d0cbc", tls: true, network: "ws"}
   - {name: "20_@oneclickvpnkeys", type: vless, server: 103.116.7.248, port: 443, uuid: "ee6774c0-9b19-4ff1-8b30-2da4b71977e2", tls: true, network: "ws"}
   - {name: "美国_072020103", type: vless, server: 103.116.7.41, port: 443, uuid: "42add63b-deda-4e71-aa48-ddd288181858", tls: true, network: "ws"}
   - {name: "美国_0727042049", type: vless, server: 103.116.7.42, port: 443, uuid: "26524cce-d514-4014-a426-365fb266a14d", tls: true, network: "ws"}
   - {name: "___Russia__Cheremushki_[BL]", type: vless, server: 103.116.7.61, port: 2096, uuid: "12345678-1234-1234-1234-123456789123", tls: true, network: "ws"}
-  - {name: "美国_1203203878", type: vless, server: 103.116.7.67, port: 2083, uuid: "40af9131-d540-448a-bc56-5bba147a1dc3", tls: true, network: "ws"}
+  - {name: "美国_1205022577", type: vless, server: 103.116.7.67, port: 2083, uuid: "40af9131-d540-448a-bc56-5bba147a1dc3", tls: true, network: "ws"}
   - {name: "__Anycast-IP______________[BL]", type: vless, server: 103.116.7.8, port: 443, uuid: "47fcef29-ab4e-4aa6-932b-d95a18f28a4e", tls: true, network: "ws"}
   - {name: "__@v2ray_configs_pool_____Phil", type: vless, server: 103.118.208.134, port: 443, uuid: "505a1a16-2c67-4cbb-a5db-acde6627660b", flow: "xtls-rprx-vision", tls: true, servername: "play.google.com", network: "tcp"}
   - {name: "AutoAiVPN1257761", type: vless, server: 103.118.209.80, port: 443, uuid: "706bce83-91db-4260-b175-cba29145cd56", flow: "xtls-rprx-vision", tls: true, servername: "nlsq.giftsbattle.vip", network: "tcp"}
+  - {name: "ProxyRift_343", type: vless, server: 103.118.211.224, port: 8443, uuid: "2da4d8ab-7070-40d2-b8e4-a3e967537b8c", flow: "xtls-rprx-vision", tls: true, servername: "www.cloudflare.com", network: "tcp"}
   - {name: "AutoAiVPN3913627", type: vless, server: 103.118.211.38, port: 443, uuid: "3dbd9377-43cc-46c3-b32c-2605908024eb", flow: "xtls-rprx-vision", tls: true, servername: "", network: "tcp"}
   - {name: "tls-ws_7964", type: vless, server: 103.118.254.240, port: 443, uuid: "ed0b0682-5734-4a50-8728-db68d44a1b94", tls: true, network: "ws"}
   - {name: "HK香港(mibei77.com_米贝节点分享)", type: vless, server: 103.118.254.37, port: 443, uuid: "c18b978e-1c4e-415c-8bea-07942b563a64", tls: true, network: "ws"}
@@ -310,6 +303,13 @@ proxies:
   - {name: "4Sarina-e9760f3e27", type: vless, server: 103.119.18.253, port: 443, uuid: "21d0929a-ba27-4822-9b50-bda9ee54a494", flow: "xtls-rprx-vision", tls: true, servername: "n37.himoy.space", network: "tcp"}
   - {name: "___捷克_(4)", type: vless, server: 103.119.18.30, port: 443, uuid: "8666ab45-8e3d-4988-841b-2561d91e32d5", tls: true, network: "ws"}
   - {name: "Б", type: vless, server: 103.119.19.151, port: 443, uuid: "5131b5e9-2c3c-44a0-8f18-0641f3f21cac", flow: "xtls-rprx-vision", tls: true, servername: "m3jr66tw.himoy.space", network: "tcp"}
+  - {name: "HK", type: vless, server: 103.119.19.208, port: 443, uuid: "423b1d79-08c4-403f-9d5e-c541f791b55f", flow: "xtls-rprx-vision", tls: true, servername: "eu-central.cendora.ru", network: "tcp"}
+  - {name: "_", type: vless, server: 103.12.77.191, port: 34045, uuid: "d8dd94fd-540e-461d-b5d4-acebef02c22a", flow: "xtls-rprx-vision", tls: true, servername: "visit-this-invitation-link-to-join-tg-enkelte-notif.ekt.me", network: "tcp"}
+  - {name: "_", type: vless, server: 103.12.77.48, port: 34045, uuid: "d8dd94fd-540e-461d-b5d4-acebef02c22a", tls: true, network: "tcp"}
+  - {name: "_", type: vless, server: 103.12.77.78, port: 34045, uuid: "d8dd94fd-540e-461d-b5d4-acebef02c22a", flow: "xtls-rprx-vision", tls: true, servername: "visit-this-invitation-link-to-join-tg-enkelte-notif.ekt.me", network: "tcp"}
+  - {name: "AU澳大利亚(mibei77.com_米贝节点分享)", type: vless, server: 103.122.247.54, port: 443, uuid: "ef6c9625-62de-4b9d-b7e2-0d4a9f67a9b2", tls: true, network: "ws"}
+  - {name: "-_HK_(@DeamNet_Proxy)_(2)", type: vless, server: 103.123.162.50, port: 443, uuid: "17011a43-97e2-44b0-b0da-a2ea151ad75c", flow: "xtls-rprx-vision", tls: true, servername: "www.microsoft.com", network: "raw"}
+  - {name: "___United_States_(US)_-_Dallas", type: vless, server: 103.124.105.222, port: 443, uuid: "6202b230-417c-4d8e-b624-0f71afa9c75d", tls: true, network: "ws"}
 
 proxy-groups:
   - name: "🚀 自动选择"
@@ -329,15 +329,15 @@ proxy-groups:
     type: select
     proxies:
       - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
-      - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
+      - "[16495][DE][0][VLESS][None][ex"
       - "tgju.org"
-      - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
+      - "_"
+      - "www.speedtest.net"
+      - "_"
       - "www.speedtest.net"
       - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
-      - "www.speedtest.net"
       - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
-      - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
-      - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRWMV"
+      - "Vm0wd2QyUXlVWGxWV0d4V1YwZDRXRm"
 
 
 rules:
