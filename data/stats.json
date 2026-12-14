@@ -1,23 +1,23 @@
 {
-  "total": 4686,
-  "updated_at": "2026-12-14T02:54:43Z",
+  "total": 4715,
+  "updated_at": "2026-12-14T23:53:45Z",
   "protocols": {
-    "http": 1300,
-    "socks5": 1058,
-    "socks4": 800,
-    "vless": 523,
-    "ss": 391,
-    "vmess": 311,
-    "trojan": 303
+    "http": 1299,
+    "socks5": 1026,
+    "socks4": 884,
+    "vless": 526,
+    "ss": 378,
+    "trojan": 302,
+    "vmess": 300
   },
   "sources": {
     "gfpcom": 3494,
-    "monosans": 1054,
-    "roosterkid": 138
+    "monosans": 1104,
+    "roosterkid": 117
   },
   "anti_censorship": {
-    "medium": 4049,
-    "strong": 479,
-    "extreme": 158
+    "medium": 4075,
+    "strong": 478,
+    "extreme": 162
   }
 }
