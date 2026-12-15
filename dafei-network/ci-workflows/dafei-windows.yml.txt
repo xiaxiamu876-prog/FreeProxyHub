@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     defaults:
       run:
         working-directory: dafei-network
@@ -22,12 +22,28 @@ jobs:
             New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null
             [IO.File]::WriteAllBytes($out, [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
           }
+          Get-ChildItem assets, assets/pet, windows/runner/resources
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - run: flutter config --enable-windows-desktop
+      - run: flutter doctor -v
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter build windows --release
+      - name: build windows (verbose, tee log)
+        shell: pwsh
+        run: |
+          flutter build windows --release -v 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/windows-build.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: upload build log on failure
+        if: failure()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view dafei-v1 -R $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create dafei-v1 -R $env:GITHUB_REPOSITORY --title 'dafei' --notes 'Flutter build' --target $env:GITHUB_SHA }
+          gh release upload dafei-v1 "$env:RUNNER_TEMP/windows-build.log" -R $env:GITHUB_REPOSITORY --clobber
       - name: bundle cores and zip
         shell: pwsh
         run: |
@@ -45,5 +61,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view dafei-v1 -R $env:GITHUB_REPOSITORY 2>$null
-          if ($LASTEXITCODE -ne 0) { gh release create dafei-v1 -R $env:GITHUB_REPOSITORY --title '大肥网络' --notes 'Flutter build' --target $env:GITHUB_SHA }
+          if ($LASTEXITCODE -ne 0) { gh release create dafei-v1 -R $env:GITHUB_REPOSITORY --title 'dafei' --notes 'Flutter build' --target $env:GITHUB_SHA }
           gh release upload dafei-v1 "$env:RUNNER_TEMP/dafei-network-windows.zip" -R $env:GITHUB_REPOSITORY --clobber
