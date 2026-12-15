@@ -2037,26 +2037,26 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                           child: Stack(
                               alignment: Alignment.center,
                               children: <Widget>[
-                                const SizedBox(
+                                SizedBox(
                                   width: 104,
                                   height: 104,
                                   child: CircularProgressIndicator(
-                                    value: 0,
+                                    value: (_exit?.purity ?? 0) < 0 ? 0 : (_exit!.purity / 100),
                                     strokeWidth: 8,
-                                    color: Color(0xFF2EE6A8),
-                                    backgroundColor: Color(0x265EC8FF),
+                                    color: const Color(0xFF2EE6A8),
+                                    backgroundColor: const Color(0x265EC8FF),
                                   ),
                                 ),
                                 Column(
                                     mainAxisSize: MainAxisSize.min,
-                                    children: const <Widget>[
-                                      Text('—',
+                                    children: <Widget>[
+                                      Text(_exit == null || _exit!.purity < 0 ? '—' : '${_exit!.purity}',
                                           style: TextStyle(
                                               fontSize: 24,
                                               height: 1,
                                               color: kText)),
                                       SizedBox(height: 3),
-                                      Text('纯净度',
+                                      Text(_exit?.purityEstimated == false ? '纯净度' : '纯净度(估算)',
                                           style: TextStyle(
                                               fontSize: 10.5,
                                               letterSpacing: 1,
@@ -2067,10 +2067,12 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(children: <Widget>[
-                            _kv('IP 类型', _exit == null ? '待检测' : '估算口径'),
+                            _kv('IP 类型', _exit == null ? '待检测' : '${_exit!.ipType}${_exit!.isProxy == 'yes' ? ' · 公开代理' : ''}'),
                             _kv('运营商', _exit?.org ?? '—'),
-                            _kv('ASN', '—'),
-                            _kv('风控风险', '—'),
+                            _kv('ASN', (_exit?.asn.isEmpty ?? true) ? '—' : _exit!.asn),
+                            _kv('封控风险', _exit == null ? '—' : '${_exit!.riskLabel}${_exit!.risk >= 0 ? ' (${_exit!.risk})' : ''}'),
+                            _kv('走哪条', _state == ConnState.connected ? '节点' : '直连（未开代理）'),
+                            _kv('数据来源', _exit?.source ?? '—'),
                           ]),
                         ),
                       ]),
@@ -2326,7 +2328,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                                 shape: BoxShape.circle,
                                 boxShadow: <BoxShadow>[
                                   BoxShadow(
-                                      color: Color(0xFF2EE6A8),
+                                      color: const Color(0xFF2EE6A8),
                                       blurRadius: 10)
                                 ],
                               ),

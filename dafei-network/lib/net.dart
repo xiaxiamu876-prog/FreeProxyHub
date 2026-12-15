@@ -2,10 +2,23 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-/// 出口 IP：HTTPS 三源兜底，失败如实返回 null，不编数字。
+/// 出口 IP 多源 HTTPS（免费层）：ipapi.co / ipwho.is 取归属，
+/// proxycheck.io 免费层取 proxy/type/risk/asn。失败降级并标注来源，
+/// 纯净度=100-risk（proxycheck 实测）或按类型估算（明确标估算），不编造。
 class ExitInfo {
-  ExitInfo(this.ip, this.country, this.city, this.org, this.source);
+  ExitInfo(this.ip, this.country, this.city, this.org, this.source,
+      {this.asn = '', this.ipType = '', this.risk = -1, this.purity = -1,
+      this.purityEstimated = true, this.isProxy = ''});
   final String ip, country, city, org, source;
+  final String asn; // AS15169
+  final String ipType; // 家宽/机房/移动/商业/未知
+  final int risk; // 0-100 封控风险，-1 未知
+  final int purity; // 0-100 纯净度，-1 未知
+  final bool purityEstimated;
+  final String isProxy; // yes/no/''
+  String get riskLabel => risk < 0
+      ? '未知'
+      : risk >= 66 ? '高（易被封控）' : risk >= 33 ? '中' : '低';
 }
 
 Future<String?> _get(String url, {Duration t = const Duration(seconds: 8)}) async {
@@ -24,37 +37,90 @@ Future<String?> _get(String url, {Duration t = const Duration(seconds: 8)}) asyn
   }
 }
 
+String _classifyType(String type, String org) {
+  final String s = '$type $org'.toLowerCase();
+  if (s.contains('residential') || s.contains('家宽')) return '家宽';
+  if (RegExp(r'mobile|cellular|wireless|移动|电信|联通').hasMatch(s) &&
+      !s.contains('hosting')) { return '移动/宽带'; }
+  if (RegExp(r'hosting|datacenter|data center|cloud|server|机房|云').hasMatch(s)) {
+    return '机房';
+  }
+  if (s.contains('business')) return '商业/机房';
+  if (s.contains('vpn') || s.contains('proxy')) return '代理/VPN';
+  return type.isEmpty ? '未知' : type;
+}
+
 Future<ExitInfo?> fetchExit() async {
+  String ip = '', country = '', city = '', org = '', asn = '';
+  final List<String> sources = <String>[];
   String? b = await _get('https://ipapi.co/json/');
   if (b != null) {
     try {
       final Map<String, dynamic> m = jsonDecode(b) as Map<String, dynamic>;
       if (m['ip'] != null) {
-        return ExitInfo('${m['ip']}', '${m['country_name'] ?? ''}',
-            '${m['city'] ?? ''}', '${m['org'] ?? ''}', 'ipapi.co');
+        ip = '${m['ip']}'; country = '${m['country_name'] ?? ''}';
+        city = '${m['city'] ?? ''}'; org = '${m['org'] ?? ''}';
+        asn = '${m['asn'] ?? ''}'; sources.add('ipapi.co');
       }
     } catch (_) {}
   }
-  b = await _get('https://ipwho.is/');
+  if (ip.isEmpty) {
+    b = await _get('https://ipwho.is/');
+    if (b != null) {
+      try {
+        final Map<String, dynamic> m = jsonDecode(b) as Map<String, dynamic>;
+        if (m['success'] == true) {
+          final Map<String, dynamic> conn =
+              (m['connection'] as Map<String, dynamic>?) ?? {};
+          ip = '${m['ip']}'; country = '${m['country'] ?? ''}';
+          city = '${m['city'] ?? ''}'; org = '${conn['isp'] ?? conn['org'] ?? ''}';
+          asn = conn['asn'] != null ? 'AS${conn['asn']}' : '';
+          sources.add('ipwho.is');
+        }
+      } catch (_) {}
+    }
+  }
+  if (ip.isEmpty) {
+    b = await _get('https://api.ipify.org?format=json');
+    if (b != null) {
+      try {
+        final Map<String, dynamic> m = jsonDecode(b) as Map<String, dynamic>;
+        if (m['ip'] != null) { ip = '${m['ip']}'; sources.add('ipify'); }
+      } catch (_) {}
+    }
+  }
+  if (ip.isEmpty) return null;
+  // proxycheck 免费层：proxy/type/risk/asn（无 key 有日限额，失败降级）
+  String type = '', isProxy = '';
+  int risk = -1;
+  b = await _get('https://proxycheck.io/v2/$ip?vpn=1&asn=1&risk=1');
   if (b != null) {
     try {
       final Map<String, dynamic> m = jsonDecode(b) as Map<String, dynamic>;
-      if (m['success'] == true) {
-        final Map<String, dynamic> conn =
-            (m['connection'] as Map<String, dynamic>?) ?? {};
-        return ExitInfo('${m['ip']}', '${m['country'] ?? ''}',
-            '${m['city'] ?? ''}', '${conn['isp'] ?? ''}', 'ipwho.is');
+      final Map<String, dynamic>? d = m[ip] as Map<String, dynamic>?;
+      if (m['status'] == 'ok' && d != null) {
+        type = '${d['type'] ?? ''}'; isProxy = '${d['proxy'] ?? ''}';
+        risk = (d['risk'] as num?)?.toInt() ?? -1;
+        if (asn.isEmpty) asn = '${d['asn'] ?? ''}';
+        if (org.isEmpty) org = '${d['provider'] ?? ''}';
+        if (country.isEmpty) country = '${d['country'] ?? ''}';
+        if (city.isEmpty) city = '${d['city'] ?? ''}';
+        sources.add('proxycheck.io');
       }
     } catch (_) {}
   }
-  b = await _get('https://api.ipify.org?format=json');
-  if (b != null) {
-    try {
-      final Map<String, dynamic> m = jsonDecode(b) as Map<String, dynamic>;
-      if (m['ip'] != null) return ExitInfo('${m['ip']}', '', '', '', 'ipify');
-    } catch (_) {}
-  }
-  return null;
+  final String ipType = _classifyType(type, org);
+  final bool estimated = risk < 0;
+  final int purity = risk >= 0
+      ? (100 - risk).clamp(0, 100)
+      : switch (ipType) {
+          '家宽' => 85, '移动/宽带' => 75, '商业/机房' => 45,
+          '机房' => 35, '代理/VPN' => 20, _ => -1,
+        };
+  if (risk < 0 && purity >= 0) risk = 100 - purity;
+  return ExitInfo(ip, country, city, org, sources.join('+'),
+      asn: asn, ipType: ipType, risk: risk, purity: purity,
+      purityEstimated: estimated, isProxy: isProxy);
 }
 
 /// 服务测速探针：状态码 + 响应内容特征双校验，真能用才算通。
