@@ -54,7 +54,13 @@ jobs:
           Invoke-WebRequest 'https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-windows-amd64.zip' -OutFile s.zip
           Expand-Archive s.zip s; Copy-Item s/sing-box-1.14.9-windows-amd64/sing-box.exe "$rel/cores/sing-box.exe"
           Get-ChildItem $rel/cores
-          Compress-Archive -Path "$rel/*" -DestinationPath "$env:RUNNER_TEMP/dafei-network-windows.zip" -Force
+          $vc = Get-ChildItem 'C:\Program Files\Microsoft Visual Studio' -Recurse -Filter msvcp140.dll -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'x64' } | Select-Object -First 1
+          if ($vc) { Copy-Item (Join-Path $vc.DirectoryName 'msvcp140.dll'),(Join-Path $vc.DirectoryName 'vcruntime140.dll'),(Join-Path $vc.DirectoryName 'vcruntime140_1.dll') $rel -Force }
+          Get-ChildItem $rel/*.dll
+          '先把压缩包全部解压到一个文件夹，再双击 dafei_network.exe，不要在压缩包里直接打开。' | Out-File "$rel/运行说明.txt" -Encoding utf8
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/pkg" | Out-Null
+          Copy-Item $rel "$env:RUNNER_TEMP/pkg/dafei-network" -Recurse -Force
+          Compress-Archive -Path "$env:RUNNER_TEMP/pkg/dafei-network" -DestinationPath "$env:RUNNER_TEMP/dafei-network-windows.zip" -Force
       - name: publish release asset
         shell: pwsh
         env:
