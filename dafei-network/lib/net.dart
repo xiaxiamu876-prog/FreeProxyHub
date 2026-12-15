@@ -57,35 +57,70 @@ Future<ExitInfo?> fetchExit() async {
   return null;
 }
 
-/// 服务测速：真实 HTTPS 请求计时。连上节点（系统代理/TUN）时走节点，
-/// 没连时测的是当前直连，结果文案会说明。失败返回 -1。
-const Map<String, String> kServiceUrls = <String, String>{
-  'YouTube': 'https://www.youtube.com/generate_204',
-  'Google': 'https://www.google.com/generate_204',
-  'Claude': 'https://claude.ai/',
-  'ChatGPT': 'https://chatgpt.com/',
-  'GitHub': 'https://github.com/',
-  'Telegram': 'https://telegram.org/',
-  'X': 'https://x.com/',
-  'Netflix': 'https://www.netflix.com/',
-  '维基百科': 'https://zh.wikipedia.org/',
-  '百度': 'https://www.baidu.com/',
-  '哔哩哔哩': 'https://www.bilibili.com/',
+/// 服务测速探针：状态码 + 响应内容特征双校验，真能用才算通。
+/// 只测到有响应（CDN 边缘/重定向/拦截页）不算通——国内直连 Claude
+/// 这类被墙服务必须显示不通。失败返回 -1。
+class ServiceProbe {
+  const ServiceProbe(this.url, this.status, this.contains);
+  final String url;
+  final int status; // 期望状态码（200 或 204）
+  final List<String> contains; // 正文须含其一（小写比对），204 为空
+}
+const Map<String, ServiceProbe> kServiceProbes = <String, ServiceProbe>{
+  'YouTube': ServiceProbe('https://www.youtube.com/generate_204', 204, []),
+  'Google': ServiceProbe('https://www.google.com/generate_204', 204, []),
+  'Claude': ServiceProbe('https://claude.ai/login', 200, ['claude']),
+  'ChatGPT': ServiceProbe('https://chatgpt.com/', 200, ['chatgpt']),
+  'GitHub': ServiceProbe('https://github.com/', 200, ['githubassets', 'sign in to github']),
+  'Telegram': ServiceProbe('https://telegram.org/', 200, ['telegram']),
+  'X': ServiceProbe('https://x.com/', 200, ['x.com', 'twitter']),
+  'Netflix': ServiceProbe('https://www.netflix.com/', 200, ['netflix']),
+  '维基百科': ServiceProbe('https://zh.wikipedia.org/wiki/Wikipedia', 200, ['维基', 'wikipedia']),
+  '百度': ServiceProbe('https://www.baidu.com/', 200, ['百度', 'baidu']),
+  '哔哩哔哩': ServiceProbe('https://www.bilibili.com/', 200, ['哔哩哔哩', 'bilibili']),
 };
+const List<String> _kBlockPhrases = <String>[
+  'not available in your country', 'unsupported_country', 'unsupported country',
+  'access denied', 'attention required', 'just a moment', 'enable javascript and cookies',
+];
 
-Future<int> serviceDelay(String url) async {
+Future<int> serviceDelay(String name) async {
+  final ServiceProbe? probe = kServiceProbes[name];
+  if (probe == null) return -1;
   final Stopwatch sw = Stopwatch()..start();
   final HttpClient c = HttpClient()
     ..connectionTimeout = const Duration(seconds: 6);
   c.findProxy = HttpClient.findProxyFromEnvironment;
   try {
-    final HttpClientRequest r = await c.getUrl(Uri.parse(url));
-    r.headers.set('user-agent', 'Mozilla/5.0 DafeiNetwork');
+    final HttpClientRequest r = await c.getUrl(Uri.parse(probe.url));
+    r.headers.set('user-agent',
+        'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36');
+    r.headers.set('accept-language', 'zh-CN,zh;q=0.9,en;q=0.8');
     final HttpClientResponse resp =
         await r.close().timeout(const Duration(seconds: 8));
-    await resp.drain<void>().timeout(const Duration(seconds: 4));
+    if (resp.statusCode != probe.status) {
+      await resp.drain<void>().timeout(const Duration(seconds: 2));
+      return -1;
+    }
+    if (probe.contains.isEmpty) { // 204 探针：状态对即通
+      await resp.drain<void>().timeout(const Duration(seconds: 2));
+      sw.stop();
+      return sw.elapsedMilliseconds;
+    }
+    // 读正文前 128KB 校验内容特征
+    final StringBuffer buf = StringBuffer();
+    await for (final List<int> chunk in resp.timeout(const Duration(seconds: 6))) {
+      buf.write(utf8.decode(chunk, allowMalformed: true));
+      if (buf.length > 131072) break;
+    }
+    final String body = buf.toString().toLowerCase();
+    if (body.length < 200) return -1; // 空壳/边缘响应不算通
+    if (_kBlockPhrases.any(body.contains)) return -1; // 地区封锁/拦截页
+    if (!probe.contains.any((String s) => body.contains(s.toLowerCase()))) {
+      return -1;
+    }
     sw.stop();
-    return resp.statusCode < 500 ? sw.elapsedMilliseconds : -1;
+    return sw.elapsedMilliseconds;
   } catch (_) {
     return -1;
   } finally {

@@ -34,7 +34,7 @@ public class ConfigGen {
                 out=out.replace("proxy-providers:","proxies:\n"+nodesYaml+"\nproxy-providers-disabled:");
                 out=out.replace("use: [dafeiyu]","proxies: ["+SubParser.yamlNames(nodesYaml)+"]");
             }
-            if("全局".equals(p.getString("scene",""))) out=out.replace("mode: rule","mode: global");
+            if("全局代理".equals(p.getString("scene",""))||"全局".equals(p.getString("scene",""))) out=out.replace("mode: rule","mode: global");
             out=applyGroupsMihomo(out,p,nodesYaml);
             fname="config-mihomo.yaml";
         }
@@ -49,6 +49,21 @@ public class ConfigGen {
         if(s!=null) for(String line:s.split("\n")){ String[] kv=line.split("\t",2); if(kv.length==2&&!kv[1].isEmpty()) m.put(kv[0],kv[1]); }
         String sel=p.getString("selectedNode","");
         if(sel!=null&&!sel.isEmpty()&&!m.containsKey("🚀 节点选择")) m.put("🚀 节点选择",sel);
+        // 场景模式真生效：场景覆盖对应分组（写入 selector）
+        String scene=p.getString("scene","");
+        if(scene==null) scene="";
+        switch(scene){
+            case "游戏": // 低延迟优先 + 国内直连
+                m.put("🎮 游戏平台","自动"); m.put("🇨🇳 国内直连","直连"); break;
+            case "AI 工作": // AI 分组固定选中节点（没选则自动）
+                m.put("🤖 AI 平台",(sel!=null&&!sel.isEmpty())?sel:"自动"); break;
+            case "流媒体":
+                m.put("🎬 流媒体","自动"); m.put("📹 YouTube","自动"); break;
+            case "省流": // 国内/流媒体直连 + 广告强拦截
+                m.put("🇨🇳 国内直连","直连"); m.put("🎬 流媒体","直连");
+                m.put("🛑 广告拦截","直连"); break;
+            default: break; // 日常智能=默认分流；全局代理走 mode:global
+        }
         return m;
     }
     static String q(String s){ return "\""+s.replace("\\","\\\\").replace("\"","\\\"")+"\""; }

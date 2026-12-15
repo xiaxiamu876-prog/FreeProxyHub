@@ -152,6 +152,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
   bool _exitBusy = false;
   final Map<String, int?> _svcMs = <String, int?>{};
   bool _svcBusy = false;
+  bool _svcViaNode = false; // 本轮测速走节点还是直连
   final WindowsKernel _winKernel = WindowsKernel();
   final List<bool> _guard = <bool>[true, true, true, true];
   String _diagOut = '';
@@ -309,6 +310,48 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
     _spin.forward(from: _spin.value);
   }
 
+  static const Map<String, String> kSceneDesc = <String, String>{
+    '日常智能': '精细分流：国内直连、国外走节点，银行支付强制直连',
+    '游戏': '游戏平台分组自动选最低延迟节点，国内游戏直连',
+    'AI 工作': 'AI 平台分组固定你选中的稳定节点，出口不乱跳防风控',
+    '流媒体': '流媒体/YouTube 分组自动选最快节点',
+    '全局代理': '全部流量走节点（银行等仍慎用）',
+    '省流': '国内与流媒体直连、广告强拦截，少耗节点流量',
+  };
+  String get _effectiveStatus {
+    final String node = _selectedNode?.name ?? '未选节点';
+    final String groups = _groupSel.isEmpty
+        ? '分组默认'
+        : _groupSel.entries.map((e) => '${e.key}=${e.value}').join('、');
+    return _state == ConnState.connected
+        ? '已生效：$_scene · 走 $node · $groups'
+        : '待生效（未连接，下次连接写入内核）：$_scene · 节点 $node · $groups';
+  }
+  Future<void> _verifyEffect() async {
+    _healLog.insert(0, '一键验证：$_effectiveStatus');
+    setState(() => _exitBusy = true);
+    final ExitInfo? e = await fetchExit();
+    if (!mounted) return;
+    setState(() { _exit = e; _exitBusy = false; });
+    await _runServices();
+    if (mounted) {
+      _showSheet('验证结果',
+          '$_effectiveStatus\n出口：${e == null ? '没测到' : '${e.ip} ${e.country} ${e.city}'}（${_state == ConnState.connected ? '经节点' : '直连'}）\n服务测速见下方列表，每行标了直连/节点。\n判断：连接后出口应是节点所在国、Claude/GitHub 应通；直连时国外站应不通、出口是本地。');
+    }
+  }
+  void _setScene(String s) {
+    setState(() {
+      _scene = s;
+      _healLog.insert(0, '场景切换到 $s');
+    });
+    _saveToNative();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(_state == ConnState.connected
+            ? '场景已切到「$s」：${kSceneDesc[s]}。重新连接后写入内核生效'
+            : '场景已保存「$s」：${kSceneDesc[s]}。未连接，下次连接生效'),
+        duration: const Duration(seconds: 3)));
+  }
+
   Future<void> _togglePower() async {
     if (_state == ConnState.connected || _state == ConnState.connecting) {
       _connectTimer?.cancel();
@@ -391,7 +434,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
         'selectedNode': _selectedNode?.name ?? '',
       });
       await _channel.invokeMethod('setScene',
-          <String, String>{'scene': _scene == '全局代理' ? '全局' : ''});
+          <String, String>{'scene': _scene});
     } catch (_) {}
   }
 
@@ -700,7 +743,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
       ),
     );
     if (picked == null || !mounted) return;
-    setState(() => _groupSel[group] = picked);
+    setState(() { _groupSel[group] = picked; _healLog.insert(0, '分组 $group 设为 $picked'); });
     await _saveToNative();
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -829,20 +872,38 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
             children: <Widget>[
               _header(),
               const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: const Color(0xFF0A2A1A), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFF2FFF7D))),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                  Text(_effectiveStatus, style: const TextStyle(color: Color(0xFFB8FFD9), fontSize: 13, height: 1.5)),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(onPressed: _svcBusy ? null : _verifyEffect,
+                      icon: const Icon(Icons.fact_check_outlined, color: kCyan),
+                      label: const Text('一键验证效果（出口IP+服务测速）', style: TextStyle(color: kText)),
+                      style: OutlinedButton.styleFrom(side: const BorderSide(color: kLine))),
+                ]),
+              ),
+              const SizedBox(height: 14),
               _card(
                 title: '场景模式',
                 help: '日常智能：国内直连、国外走节点，银行支付强制直连。全局代理：全部走节点（银行仍建议直连，慎用）。切换后下次连接生效。',
-                child: Wrap(spacing: 10, runSpacing: 10, children: scenes.map((String s) {
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                  Wrap(spacing: 10, runSpacing: 10, children: scenes.map((String s) {
                   final bool on = _scene == s;
                   return ChoiceChip(
                     label: Text(s), selected: on,
-                    onSelected: (_) { setState(() => _scene = s); _saveToNative(); },
+                    onSelected: (_) => _setScene(s),
                     selectedColor: const Color(0xFF0E4D73),
                     backgroundColor: const Color(0xFF0A1E33),
                     labelStyle: TextStyle(color: on ? kCyan : kText),
                     side: BorderSide(color: on ? kCyan : kLine),
                   );
                 }).toList()),
+                  const SizedBox(height: 10),
+                  Text('当前：$_scene —— ${kSceneDesc[_scene]}${_state == ConnState.connected ? '（重新连接后写入内核生效）' : '（未连接，已保存，下次连接生效）'}',
+                      style: const TextStyle(color: kCyan, fontSize: 12.5, height: 1.5)),
+                ]),
               ),
               const SizedBox(height: 14),
               _card(
@@ -1873,10 +1934,11 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
   Future<void> _runServices() async {
     setState(() {
       _svcBusy = true;
+      _svcViaNode = _state == ConnState.connected;
       _svcMs.clear();
     });
     for (final String name in kServices) {
-      final int ms = await serviceDelay(kServiceUrls[name]!);
+      final int ms = await serviceDelay(name);
       if (!mounted) return;
       setState(() => _svcMs[name] = ms);
     }
@@ -2078,10 +2140,10 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 13),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 13),
                       child: Text(
-                        '油管、谷歌、Claude、GitHub 这些到底通不通、多快，一键逐个真测；下面还带百度和 B 站做国内直连对照。',
+                        _state == ConnState.connected ? '已连接：经节点测试。探针校验状态码+页面内容，真能用才算通。' : '直连测试（未开代理）：测的是你家宽带直连。Claude/GitHub 等国外站直连被墙应显示不通，连上节点后再测才走节点。',
                         style: TextStyle(
                             fontSize: 12.5, height: 1.65, color: kMuted),
                       ),
@@ -2160,10 +2222,16 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                 letterSpacing: 0.6,
                 color: st.$2)),
       ),
+      if (ms != null && ms < 0)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(_svcViaNode ? '经节点不通' : '直连不通',
+              style: const TextStyle(fontSize: 11, color: kMuted)),
+        ),
       if (ms != null && ms >= 0)
         Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: Text('$ms ms',
+          child: Text('$ms ms · ${_svcViaNode ? '节点' : '直连'}',
               style: const TextStyle(
                   fontFamily: 'DafeiSans', fontSize: 13, color: kMuted)),
         ),
@@ -2199,13 +2267,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                 children: scenes.map(((String, String, String, IconData) sc) {
                   final bool on = _scene == sc.$1;
                   return InkWell(
-                    onTap: () {
-                      setState(() {
-                        _scene = sc.$1;
-                        _healLog.insert(0, '场景切换到 ${sc.$2}');
-                      });
-                      _saveToNative();
-                    },
+                    onTap: () => _setScene(sc.$1),
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
                       padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
@@ -2383,8 +2445,8 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 13),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 13),
                       child: Text(
                         '点一下，大肥鱼逐项检查，并把失败原因分类用人话告诉你：是没网、没导入订阅、节点挂了、DNS 被污染，还是分流分错了。',
                         style: TextStyle(
