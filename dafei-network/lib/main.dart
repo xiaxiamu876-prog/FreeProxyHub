@@ -22,13 +22,57 @@ void main() => runApp(const MyApp());
 enum ConnState { idle, connecting, connected, failed }
 
 class Region {
-  const Region(this.name, this.flag, this.code, this.target);
+  const Region(this.name, this.flag, this.code, this.lat, this.lon);
   final String name;
   final String flag;
   final String code;
+  final double lat; // 纬度（北正）
+  final double lon; // 经度（东正）
+}
 
-  /// 目标点在地球圆面上的相对位置（-1..1，x 右、y 下）。
-  final Offset target;
+/// 各国中心经纬度（标记落点用，核对：中35/105 俄60/90 美39/-98 日36/138）
+const Map<String, (double, double)> kCountryLatLon = <String, (double, double)>{
+  '中国': (35, 105), '俄罗斯': (60, 90), '美国': (39, -98), '日本': (36, 138),
+  '韩国': (37, 128), '台湾': (24, 121), '香港': (22, 114), '新加坡': (1, 104),
+  '德国': (51, 10), '英国': (54, -2), '法国': (47, 2), '荷兰': (52, 5),
+  '加拿大': (56, -106), '澳大利亚': (-25, 134), '印度': (21, 78),
+  '印度尼西亚': (-2, 118), '印尼': (-2, 118), '越南': (16, 108), '泰国': (16, 101),
+  '马来西亚': (4, 102), '菲律宾': (13, 122), '巴西': (-10, -53), '墨西哥': (23, -102),
+  '阿根廷': (-35, -65), '智利': (-33, -71), '西班牙': (40, -4), '意大利': (43, 12),
+  '瑞士': (47, 8), '瑞典': (62, 15), '挪威': (61, 9), '芬兰': (64, 26),
+  '丹麦': (56, 10), '波兰': (52, 19), '乌克兰': (49, 32), '土耳其': (39, 35),
+  '以色列': (31, 35), '阿联酋': (24, 54), '沙特阿拉伯': (24, 45), '埃及': (27, 30),
+  '南非': (-29, 25), '尼日利亚': (10, 8), '肯尼亚': (1, 38), '新西兰': (-42, 173),
+  '巴基斯坦': (30, 70), '孟加拉国': (24, 90), '斯里兰卡': (8, 81), '尼泊尔': (28, 84),
+  '蒙古': (47, 105), '哈萨克斯坦': (48, 67), '伊朗': (32, 53), '伊拉克': (33, 44),
+  '希腊': (39, 22), '葡萄牙': (39, -8), '爱尔兰': (53, -8), '冰岛': (65, -19),
+  '捷克': (50, 15), '奥地利': (47, 14), '比利时': (51, 4), '罗马尼亚': (46, 25),
+  '保加利亚': (43, 25), '克罗地亚': (45, 16), '塞尔维亚': (44, 21), '匈牙利': (47, 19),
+  '立陶宛': (56, 24), '拉脱维亚': (57, 25), '爱沙尼亚': (59, 25), '摩尔多瓦': (47, 29),
+  '白俄罗斯': (53, 28), '格鲁吉亚': (42, 44), '亚美尼亚': (40, 45), '阿塞拜疆': (40, 48),
+  '乌兹别克斯坦': (41, 64), '吉尔吉斯斯坦': (42, 75), '塔吉克斯坦': (39, 71),
+  '哥伦比亚': (4, -72), '秘鲁': (-9, -75), '委内瑞拉': (7, -66), '厄瓜多尔': (-1, -78),
+};
+
+/// 经纬度 -> 球面正射投影相对坐标（x右/y下，-1..1），背面返回 null。
+/// 与 earth.frag 逆旋转严格互逆：shader 中心经度=centerLon、中心纬度=tilt。
+Offset? projectLatLon(double latDeg, double lonDeg, double centerLonDeg,
+    [double tiltDeg = 24]) {
+  final double lat = latDeg * math.pi / 180;
+  final double lon = lonDeg * math.pi / 180;
+  final double yaw = -centerLonDeg * math.pi / 180; // shader uYaw
+  final double tilt = tiltDeg * math.pi / 180;
+  final double sx = math.cos(lat) * math.sin(lon);
+  final double sy = math.sin(lat);
+  final double sz = math.cos(lat) * math.cos(lon);
+  final double cy = math.cos(yaw), syaw = math.sin(yaw);
+  final double ax = sx * cy + sz * syaw;
+  final double az = -sx * syaw + sz * cy;
+  final double cx = math.cos(tilt), sxt = math.sin(tilt);
+  final double ny = sy * cx - az * sxt;
+  final double nz = sy * sxt + az * cx;
+  if (nz <= 0.02) return null; // 背面不画标记
+  return Offset(ax, -ny);
 }
 
 const List<String> kServices = <String>[
@@ -103,6 +147,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
   bool _busy = false;
   final Map<String, String> _groupSel = <String, String>{}; // 分组->自动/直连/节点名
   DateTime? _emergencyAt; // 应急节点拉取时间
+  double _tiltDeg = 24; // 地球倾角，上下拖动可调
   ExitInfo? _exit;
   bool _exitBusy = false;
   final Map<String, int?> _svcMs = <String, int?>{};
@@ -130,6 +175,9 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
       vsync: this,
       duration: const Duration(seconds: 48),
     )..repeat();
+    _spin.addStatusListener((AnimationStatus s) {
+      if (s == AnimationStatus.completed) _spin.forward(from: 0);
+    });
     _dash = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
@@ -230,11 +278,35 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                   .compareTo(
                       b.delayMs == null || b.delayMs! < 0 ? 99999 : b.delayMs!));
         if (inRegion.isNotEmpty) _selectedNode = inRegion.first;
-        final double ang = (cn.hashCode % 360) * math.pi / 180;
-        _selected = Region(cn, flag, cn,
-            Offset(math.cos(ang) * 0.55, math.sin(ang) * 0.55));
+        final (double, double) ll = kCountryLatLon[cn] ?? (35, 105);
+        _selected = Region(cn, flag, cn, ll.$1, ll.$2);
       }
     });
+    if (cn == null) { _spin.forward(from: _spin.value); } else { _focusGlobe(_selected!.lon); }
+  }
+
+  /// 地球转到中国与目标经度的中点，两标记同屏且落点真实；停自转防标记漂移。
+  void _focusGlobe(double targetLon) {
+    double d = (targetLon - 105) % 360;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    final double mid = 105 + d / 2;
+    final double desired = ((mid - 108) % 360) / 360;
+    _spin.animateTo(desired,
+        duration: const Duration(milliseconds: 900), curve: Curves.easeInOut);
+  }
+
+  void _globePanStart(DragStartDetails d) => _spin.stop();
+  void _globePanUpdate(DragUpdateDetails d) {
+    // 手指拖动转地球：横拖改中心经度（表面跟手），竖拖改倾角
+    setState(() {
+      _spin.value = (_spin.value - d.delta.dx / 900) % 1.0;
+      _tiltDeg = (_tiltDeg + d.delta.dy / 6).clamp(-15, 55);
+    });
+  }
+  void _globePanEnd(DragEndDetails d) {
+    // 松手恢复缓慢自转（从当前位置继续，不跳变）；标记/弧线随投影同步
+    _spin.forward(from: _spin.value);
   }
 
   Future<void> _togglePower() async {
@@ -590,10 +662,10 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
       _state = ConnState.idle; // 选中只是预览，未连接
       final String cn = n.countryCn.isEmpty ? '未知地区' : n.countryCn;
       _regionFilter = cn;
-      final double ang = (cn.hashCode % 360) * math.pi / 180;
-      _selected = Region(cn, n.flag.isEmpty ? '🌐' : n.flag, cn,
-          Offset(math.cos(ang) * 0.55, math.sin(ang) * 0.55));
+      final (double, double) ll = kCountryLatLon[cn] ?? (35, 105);
+      _selected = Region(cn, n.flag.isEmpty ? '🌐' : n.flag, cn, ll.$1, ll.$2);
     });
+    _focusGlobe(_selected!.lon);
     _saveToNative();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('已选中 ${n.name}，回首页点开关连接'),
@@ -1112,7 +1184,12 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
       child: SizedBox(
         width: w,
         height: w,
-        child: Stack(
+        child: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onPanStart: _globePanStart,
+          onPanUpdate: _globePanUpdate,
+          onPanEnd: _globePanEnd,
+          child: Stack(
           clipBehavior: Clip.none,
           children: <Widget>[
             // ring.r2: inset -2.5%, solid faint + cyan/violet dots
@@ -1208,7 +1285,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                       painter: _EarthStripPainter(
                         image: _earthImg!,
                         yaw: -(108 + _spin.value * 360) * math.pi / 180,
-                        tilt: 24 * math.pi / 180,
+                        tilt: _tiltDeg * math.pi / 180,
                       ),
                     );
                   }
@@ -1218,40 +1295,52 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                       image: _earthImg!,
                       // 演示初始 view lon108/lat~24（亚洲面），自转经度递增；shader 偏航取负
                       yaw: -(108 + _spin.value * 360) * math.pi / 180,
-                      tilt: 24 * math.pi / 180,
+                      tilt: _tiltDeg * math.pi / 180,
                     ),
                   );
                 },
               ),
             ),
-            // 经纬网格 + rim 描边 + 弧线（全舞台坐标，R=0.415w）
+            // 弧线+标记：与 shader 同一投影，标记随旋转同步、背面隐藏
             Positioned.fill(
               child: AnimatedBuilder(
                 animation: Listenable.merge(<Listenable>[_spin, _dash]),
-                builder: (BuildContext context, Widget? _) => CustomPaint(
-                  painter: EarthPainter(
-                    rotation: _spin.value,
-                    dashPhase: _dash.value,
-                    state: _state,
-                    target: _selected?.target,
-                    textureMode: true,
-                  ),
-                ),
+                builder: (BuildContext context, Widget? _) {
+                  final double centerLon = 108 + _spin.value * 360;
+                  final Offset? chinaP = projectLatLon(35, 105, centerLon, _tiltDeg);
+                  final Offset? targetP = _selected == null
+                      ? null
+                      : projectLatLon(_selected!.lat, _selected!.lon, centerLon, _tiltDeg);
+                  return Stack(clipBehavior: Clip.none, children: <Widget>[
+                    Positioned.fill(
+                      child: CustomPaint(
+                        painter: EarthPainter(
+                          rotation: _spin.value,
+                          dashPhase: _dash.value,
+                          state: _state,
+                          from: chinaP,
+                          target: targetP,
+                          textureMode: true,
+                        ),
+                      ),
+                    ),
+                    if (_selected != null && chinaP != null)
+                      Positioned(
+                        left: w / 2 + chinaP.dx * r - 34,
+                        top: w / 2 + chinaP.dy * r - 30,
+                        child: _globeLabel('你 · 中国'),
+                      ),
+                    if (_selected != null && targetP != null)
+                      Positioned(
+                        left: w / 2 + targetP.dx * r - 30,
+                        top: w / 2 + targetP.dy * r - 30,
+                        child: _globeLabel(
+                            '${_selected!.flag} ${_selected!.name}'),
+                      ),
+                  ]);
+                },
               ),
             ),
-            if (_selected != null) ...<Widget>[
-              Positioned(
-                left: w / 2 - 0.18 * r - 34,
-                top: w / 2 - 0.12 * r - 30,
-                child: _globeLabel('你 · 中国'),
-              ),
-              Positioned(
-                left: w / 2 + _selected!.target.dx * r - 30,
-                top: w / 2 + _selected!.target.dy * r - 30,
-                child: _globeLabel(
-                    '${_selected!.flag} ${_selected!.name}'),
-              ),
-            ],
             // mascot: demo sprite 58% stage; our 640x360 frame char is 33%
             // of frame width, so frame=97% stage to match char size/pos
             Positioned(
@@ -1259,7 +1348,11 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
               bottom: -w * 0.11,
               width: w * 1.20,
               child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
                 onTap: _tapPet,
+                onPanStart: _globePanStart,
+                onPanUpdate: _globePanUpdate,
+                onPanEnd: _globePanEnd,
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 250),
                   child: Image.asset(
@@ -1274,6 +1367,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
               ),
             ),
           ],
+          ),
         ),
       ),
     );
@@ -2472,8 +2566,10 @@ class EarthPainter extends CustomPainter {
     required this.dashPhase,
     required this.state,
     required this.target,
+    this.from,
     this.textureMode = false,
   });
+  final Offset? from; // 中国投影点
   final bool textureMode;
 
   final double rotation; // 0..1
@@ -2517,9 +2613,9 @@ class EarthPainter extends CustomPainter {
           ..color = const Color(0xFF6ED7FF).withValues(alpha: 0.55),
       );
       if (target != null) {
-        _arc(canvas, center, r, target!);
+        _arc(canvas, center, r, target!, from);
       } else if (state == ConnState.failed) {
-        _arc(canvas, center, r, const Offset(0.3, -0.62));
+        _arc(canvas, center, r, const Offset(0.3, -0.62), from);
       }
       return;
     }
@@ -2565,9 +2661,9 @@ class EarthPainter extends CustomPainter {
     );
 
     if (target != null) {
-      _arc(canvas, center, r, target!);
+      _arc(canvas, center, r, target!, from);
     } else if (state == ConnState.failed) {
-      _arc(canvas, center, r, const Offset(0.3, -0.62));
+      _arc(canvas, center, r, const Offset(0.3, -0.62), from);
     }
   }
 
@@ -2647,9 +2743,9 @@ class EarthPainter extends CustomPainter {
     }
   }
 
-  void _arc(Canvas canvas, Offset center, double r, Offset targetRel) {
-    // 起点：中国附近；终点：所选地区。
-    final Offset from = center + Offset(-0.18 * r, -0.12 * r);
+  void _arc(Canvas canvas, Offset center, double r, Offset targetRel, Offset? fromRel) {
+    // 起点：中国真实投影点（背面则退回球心附近）；终点：所选地区投影点。
+    final Offset from = center + Offset((fromRel?.dx ?? 0) * r, (fromRel?.dy ?? 0) * r);
     final Offset to = center + Offset(targetRel.dx * r, targetRel.dy * r);
     final Offset mid = Offset(
       (from.dx + to.dx) / 2,
@@ -2727,7 +2823,7 @@ class EarthPainter extends CustomPainter {
       old.rotation != rotation ||
       old.dashPhase != dashPhase ||
       old.state != state ||
-      old.target != target || old.textureMode != textureMode;
+      old.target != target || old.from != from || old.textureMode != textureMode;
 }
 
 
