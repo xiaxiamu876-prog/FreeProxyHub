@@ -57,7 +57,7 @@ void main() {
 
   // 经纬线（球面坐标，随球转，靠边自然压缩变密）
   vec2 g = vec2(lon / (PI / 12.0), lat / (PI / 12.0)); // 每 15°
-  vec2 gw = fwidth(g) + 1e-5;
+  vec2 gw = vec2(0.02);
   vec2 gl2 = abs(fract(g - 0.5) - 0.5) / gw;
   float line = 1.0 - min(min(gl2.x, gl2.y), 1.0);
   col += vec3(0.35, 0.78, 1.0) * line * 0.10 * (0.35 + 0.65 * z);
