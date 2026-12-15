@@ -2328,7 +2328,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                                 shape: BoxShape.circle,
                                 boxShadow: <BoxShadow>[
                                   BoxShadow(
-                                      color: const Color(0xFF2EE6A8),
+                                      color: Color(0xFF2EE6A8),
                                       blurRadius: 10)
                                 ],
                               ),
