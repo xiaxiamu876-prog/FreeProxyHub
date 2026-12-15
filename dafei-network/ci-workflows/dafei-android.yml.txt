@@ -1,0 +1,55 @@
+name: dafei-android
+on:
+  workflow_dispatch:
+  push:
+    branches: [dafei-network]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dafei-network
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode binary assets
+        run: |
+          find ci-assets -name '*.b64' | while read f; do
+            out="${f#ci-assets/}"; out="${out%.b64}"
+            mkdir -p "$(dirname "$out")"; base64 -d "$f" > "$out"
+          done
+          ls -lh assets android/app/zxing.jar android/gradle/wrapper/
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: build kernel bridges (arm64)
+        run: |
+          NDK=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
+          export CC=$NDK/aarch64-linux-android24-clang
+          export CGO_ENABLED=1 GOOS=android GOARCH=arm64
+          mkdir -p android/app/src/main/jniLibs/arm64-v8a
+          cd bridge
+          go build -buildmode=c-shared -trimpath -ldflags='-s -w' -o ../android/app/src/main/jniLibs/arm64-v8a/libclash.so ./mihomo
+          go build -buildmode=c-shared -trimpath -ldflags='-s -w' -o ../android/app/src/main/jniLibs/arm64-v8a/libsingbox.so ./singbox
+          cd ..
+          $CC -shared -fPIC -O2 -o android/app/src/main/jniLibs/arm64-v8a/libdfybridge.so bridge/dfybridge.c -ldl
+          rm -f android/app/src/main/jniLibs/arm64-v8a/*.h
+          ls -lh android/app/src/main/jniLibs/arm64-v8a/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build apk --release
+      - name: publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk /tmp/dafei-network-android.apk
+          gh release view dafei-v1 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create dafei-v1 -R "$GITHUB_REPOSITORY" --title '大肥网络' --notes 'Flutter build' --target "$GITHUB_SHA" || true
+          gh release upload dafei-v1 /tmp/dafei-network-android.apk -R "$GITHUB_REPOSITORY" --clobber
