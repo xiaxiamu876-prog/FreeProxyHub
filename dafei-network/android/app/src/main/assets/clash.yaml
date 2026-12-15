@@ -1,0 +1,604 @@
+# 大肥鱼分流配置 · Clash Verge / Mihomo 版 · v2.1 (2026-12-15) · 精细分流
+# 规则来源：MetaCubeX/meta-rules-dat 开源规则集（MRS 格式，每日自动更新），
+# 分组方式参考 ACL4SSR。银行/支付/政务与国内 CDN 为本地强制直连名单，优先级最高。
+# 用法：只改下面标好的一行订阅链接，然后在 Clash Verge 里作为本地配置导入。
+# 填好链接后不要把这个文件发给别人，链接等于钥匙。
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geoip: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+  mmdb: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "geosite:cn"
+
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  respect-rules: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "geosite:private"
+    - "geosite:cn"
+    - "+.pool.ntp.org"
+    - "time.*.com"
+    - "ntp.*.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  direct-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "geosite:cn,private,apple-cn,category-bank-cn":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "geosite:geolocation-!cn,google,category-ai-!cn,telegram":
+      - https://1.1.1.1/dns-query
+      - https://8.8.8.8/dns-query
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+# TUN 默认关：在 Clash Verge 界面里开（游戏/不走系统代理的软件才需要）
+tun:
+  enable: false
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+    - any:53
+  strict-route: true
+
+proxy-providers:
+  dafeiyu:
+    type: http
+    # ↓↓↓ 只改这一行：把引号里换成你的 dafeiyu Clash 订阅链接 ↓↓↓
+    url: "https://REPLACE-WITH-YOUR-SUBSCRIPTION-LINK"
+    interval: 3600
+    path: ./providers/dafeiyu.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      lazy: true
+    override:
+      udp: true
+      additional-prefix: "🐟 "
+
+rule-providers:
+  geosite-apple-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs"
+    path: ./ruleset/geosite-apple-cn.mrs
+    interval: 86400
+  geosite-category-bank-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-bank-cn.mrs"
+    path: ./ruleset/geosite-category-bank-cn.mrs
+    interval: 86400
+  geosite-category-games-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games-cn.mrs"
+    path: ./ruleset/geosite-category-games-cn.mrs
+    interval: 86400
+  geosite-category-ads-all:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs"
+    path: ./ruleset/geosite-category-ads-all.mrs
+    interval: 86400
+  geosite-openai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs"
+    path: ./ruleset/geosite-openai.mrs
+    interval: 86400
+  geosite-category-ai-not-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-%21cn.mrs"
+    path: ./ruleset/geosite-category-ai-not-cn.mrs
+    interval: 86400
+  geosite-youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/youtube.mrs"
+    path: ./ruleset/geosite-youtube.mrs
+    interval: 86400
+  geosite-netflix:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/netflix.mrs"
+    path: ./ruleset/geosite-netflix.mrs
+    interval: 86400
+  geosite-disney:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/disney.mrs"
+    path: ./ruleset/geosite-disney.mrs
+    interval: 86400
+  geosite-spotify:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/spotify.mrs"
+    path: ./ruleset/geosite-spotify.mrs
+    interval: 86400
+  geosite-twitch:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitch.mrs"
+    path: ./ruleset/geosite-twitch.mrs
+    interval: 86400
+  geosite-bahamut:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/bahamut.mrs"
+    path: ./ruleset/geosite-bahamut.mrs
+    interval: 86400
+  geosite-pixiv:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/pixiv.mrs"
+    path: ./ruleset/geosite-pixiv.mrs
+    interval: 86400
+  geosite-tiktok:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs"
+    path: ./ruleset/geosite-tiktok.mrs
+    interval: 86400
+  geosite-telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs"
+    path: ./ruleset/geosite-telegram.mrs
+    interval: 86400
+  geosite-twitter:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/twitter.mrs"
+    path: ./ruleset/geosite-twitter.mrs
+    interval: 86400
+  geosite-facebook:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/facebook.mrs"
+    path: ./ruleset/geosite-facebook.mrs
+    interval: 86400
+  geosite-instagram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/instagram.mrs"
+    path: ./ruleset/geosite-instagram.mrs
+    interval: 86400
+  geosite-discord:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/discord.mrs"
+    path: ./ruleset/geosite-discord.mrs
+    interval: 86400
+  geosite-reddit:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/reddit.mrs"
+    path: ./ruleset/geosite-reddit.mrs
+    interval: 86400
+  geosite-whatsapp:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/whatsapp.mrs"
+    path: ./ruleset/geosite-whatsapp.mrs
+    interval: 86400
+  geosite-signal:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/signal.mrs"
+    path: ./ruleset/geosite-signal.mrs
+    interval: 86400
+  geosite-google:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs"
+    path: ./ruleset/geosite-google.mrs
+    interval: 86400
+  geosite-github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs"
+    path: ./ruleset/geosite-github.mrs
+    interval: 86400
+  geosite-gitlab:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/gitlab.mrs"
+    path: ./ruleset/geosite-gitlab.mrs
+    interval: 86400
+  geosite-steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam.mrs"
+    path: ./ruleset/geosite-steam.mrs
+    interval: 86400
+  geosite-binance:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/binance.mrs"
+    path: ./ruleset/geosite-binance.mrs
+    interval: 86400
+  geosite-category-cryptocurrency:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-cryptocurrency.mrs"
+    path: ./ruleset/geosite-category-cryptocurrency.mrs
+    interval: 86400
+  geosite-onedrive:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/onedrive.mrs"
+    path: ./ruleset/geosite-onedrive.mrs
+    interval: 86400
+  geosite-microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft.mrs"
+    path: ./ruleset/geosite-microsoft.mrs
+    interval: 86400
+  geosite-apple:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple.mrs"
+    path: ./ruleset/geosite-apple.mrs
+    interval: 86400
+  geosite-amazon:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/amazon.mrs"
+    path: ./ruleset/geosite-amazon.mrs
+    interval: 86400
+  geosite-paypal:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/paypal.mrs"
+    path: ./ruleset/geosite-paypal.mrs
+    interval: 86400
+  geosite-private:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"
+    path: ./ruleset/geosite-private.mrs
+    interval: 86400
+  geosite-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"
+    path: ./ruleset/geosite-cn.mrs
+    interval: 86400
+  geosite-geolocation-not-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-%21cn.mrs"
+    path: ./ruleset/geosite-geolocation-not-cn.mrs
+    interval: 86400
+  geoip-telegram:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs"
+    path: ./ruleset/geoip-telegram.mrs
+    interval: 86400
+  geoip-twitter:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/twitter.mrs"
+    path: ./ruleset/geoip-twitter.mrs
+    interval: 86400
+  geoip-facebook:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/facebook.mrs"
+    path: ./ruleset/geoip-facebook.mrs
+    interval: 86400
+  geoip-google:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.mrs"
+    path: ./ruleset/geoip-google.mrs
+    interval: 86400
+  geoip-netflix:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/netflix.mrs"
+    path: ./ruleset/geoip-netflix.mrs
+    interval: 86400
+  geoip-cn:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"
+    path: ./ruleset/geoip-cn.mrs
+    interval: 86400
+  geoip-private:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs"
+    path: ./ruleset/geoip-private.mrs
+    interval: 86400
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies: ["♻️ 自动选择", DIRECT]
+    use: [dafeiyu]
+  - name: "♻️ 自动选择"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+  - name: "🤖 AI 平台"
+    type: select
+    proxies: ["🚀 节点选择", DIRECT]
+    use: [dafeiyu]
+  - name: "📹 YouTube"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    lazy: true
+  - name: "🎬 流媒体"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    lazy: true
+  - name: "📲 Telegram"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    lazy: true
+  - name: "🐦 社交媒体"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    lazy: true
+  - name: "📢 Google"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+  - name: "🐱 GitHub"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+  - name: "🎮 游戏平台"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+  - name: "💰 加密货币"
+    type: select
+    proxies: ["🚀 节点选择", DIRECT]
+    use: [dafeiyu]
+  - name: "🍎 苹果服务"
+    type: select
+    proxies: [DIRECT, "🚀 节点选择"]
+    use: [dafeiyu]
+  - name: "Ⓜ️ 微软服务"
+    type: select
+    proxies: [DIRECT, "🚀 节点选择"]
+    use: [dafeiyu]
+  - name: "🛒 国外购物"
+    type: url-test
+    use: [dafeiyu]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    lazy: true
+  - name: "🌍 国外网站"
+    type: select
+    proxies: ["🚀 节点选择", DIRECT]
+    use: [dafeiyu]
+  - name: "🇨🇳 国内直连"
+    type: select
+    proxies: [DIRECT, "🚀 节点选择"]
+  - name: "🛑 广告拦截"
+    type: select
+    proxies: [REJECT, DIRECT]
+  - name: "🐟 漏网之鱼"
+    type: select
+    proxies: ["🌍 国外网站", "🚀 节点选择", DIRECT]
+    use: [dafeiyu]
+
+rules:
+  - DOMAIN,localhost,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - PROCESS-NAME,WeChat.exe,DIRECT
+  - PROCESS-NAME,QQ.exe,DIRECT
+  - PROCESS-NAME,Telegram.exe,📲 Telegram
+  - DOMAIN-SUFFIX,icbc.com.cn,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,ccb.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,abchina.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,bankofchina.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,bankcomm.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,psbc.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,cmbchina.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,citicbank.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,spdb.com.cn,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,cebbank.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,alipay.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,alipayobjects.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,tenpay.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,unionpay.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,12306.cn,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,gov.cn,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,steamcontent.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,steamstatic.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,windowsupdate.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,delivery.mp.microsoft.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,apple.com.cn,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,icloud.com.cn,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,mzstatic.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,bilivideo.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,hdslb.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,alicdn.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,bdstatic.com,🇨🇳 国内直连
+  - DOMAIN-SUFFIX,xhscdn.com,🇨🇳 国内直连
+  - DOMAIN,gemini.google.com,🤖 AI 平台
+  - DOMAIN,aistudio.google.com,🤖 AI 平台
+  - DOMAIN,copilot.microsoft.com,🤖 AI 平台
+  - DOMAIN-SUFFIX,okx.com,💰 加密货币
+  - DOMAIN-SUFFIX,okx-cdn.com,💰 加密货币
+  - DOMAIN-SUFFIX,bybit.com,💰 加密货币
+  - DOMAIN-SUFFIX,gate.io,💰 加密货币
+  - DOMAIN-SUFFIX,kucoin.com,💰 加密货币
+  - DOMAIN-SUFFIX,doubleclick.net,🛑 广告拦截
+  - DOMAIN-SUFFIX,googlesyndication.com,🛑 广告拦截
+  - DOMAIN-SUFFIX,googleadservices.com,🛑 广告拦截
+  - DOMAIN-SUFFIX,amazon-adsystem.com,🛑 广告拦截
+  - DOMAIN-SUFFIX,scorecardresearch.com,🛑 广告拦截
+  - RULE-SET,geosite-private,DIRECT
+  - RULE-SET,geosite-apple-cn,🇨🇳 国内直连
+  - RULE-SET,geosite-category-bank-cn,🇨🇳 国内直连
+  - RULE-SET,geosite-category-games-cn,🇨🇳 国内直连
+  - RULE-SET,geosite-category-ads-all,🛑 广告拦截
+  - RULE-SET,geosite-openai,🤖 AI 平台
+  - RULE-SET,geosite-category-ai-not-cn,🤖 AI 平台
+  - RULE-SET,geosite-youtube,📹 YouTube
+  - RULE-SET,geosite-netflix,🎬 流媒体
+  - RULE-SET,geosite-disney,🎬 流媒体
+  - RULE-SET,geosite-spotify,🎬 流媒体
+  - RULE-SET,geosite-twitch,🎬 流媒体
+  - RULE-SET,geosite-bahamut,🎬 流媒体
+  - RULE-SET,geosite-pixiv,🎬 流媒体
+  - RULE-SET,geosite-tiktok,🎬 流媒体
+  - RULE-SET,geosite-telegram,📲 Telegram
+  - RULE-SET,geosite-twitter,🐦 社交媒体
+  - RULE-SET,geosite-facebook,🐦 社交媒体
+  - RULE-SET,geosite-instagram,🐦 社交媒体
+  - RULE-SET,geosite-discord,🐦 社交媒体
+  - RULE-SET,geosite-reddit,🐦 社交媒体
+  - RULE-SET,geosite-whatsapp,🐦 社交媒体
+  - RULE-SET,geosite-signal,🐦 社交媒体
+  - RULE-SET,geosite-google,📢 Google
+  - RULE-SET,geosite-github,🐱 GitHub
+  - RULE-SET,geosite-gitlab,🐱 GitHub
+  - RULE-SET,geosite-steam,🎮 游戏平台
+  - RULE-SET,geosite-binance,💰 加密货币
+  - RULE-SET,geosite-category-cryptocurrency,💰 加密货币
+  - RULE-SET,geosite-onedrive,Ⓜ️ 微软服务
+  - RULE-SET,geosite-microsoft,Ⓜ️ 微软服务
+  - RULE-SET,geosite-apple,🍎 苹果服务
+  - RULE-SET,geosite-amazon,🛒 国外购物
+  - RULE-SET,geosite-paypal,🛒 国外购物
+  - RULE-SET,geoip-telegram,📲 Telegram,no-resolve
+  - RULE-SET,geoip-twitter,🐦 社交媒体,no-resolve
+  - RULE-SET,geoip-facebook,🐦 社交媒体,no-resolve
+  - RULE-SET,geoip-google,📢 Google,no-resolve
+  - RULE-SET,geoip-netflix,🎬 流媒体,no-resolve
+  - RULE-SET,geosite-cn,🇨🇳 国内直连
+  - RULE-SET,geoip-private,DIRECT,no-resolve
+  - RULE-SET,geoip-cn,🇨🇳 国内直连
+  - RULE-SET,geosite-geolocation-not-cn,🌍 国外网站
+  - MATCH,🐟 漏网之鱼
