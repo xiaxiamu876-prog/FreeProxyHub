@@ -296,7 +296,7 @@ Future<List<NodeItem>> fetchEmergency({String? countryCn}) async {
       all.add(_mk('$cn $city $proto'.trim(), proto == 'https' ? 'http' : proto,
           ip, port, ', udp: true${proto == 'https' ? ', tls: true' : ''}',
           proto == 'https' ? ',"tls":{"enabled":true}' : '',
-          source: '应急公开节点', countryCn: cn, flag: '${m['country_emoji'] ?? ''}'));
+          source: 'CM公开池 EDT-Pages/Proxy-List', countryCn: cn, flag: '${m['country_emoji'] ?? ''}'));
     }
   }
   return all;

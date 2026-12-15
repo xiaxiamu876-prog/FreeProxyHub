@@ -101,6 +101,8 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
   String _subUrl = '';
   String _rawYaml = '';
   bool _busy = false;
+  final Map<String, String> _groupSel = <String, String>{}; // 分组->自动/直连/节点名
+  DateTime? _emergencyAt; // 应急节点拉取时间
   ExitInfo? _exit;
   bool _exitBusy = false;
   final Map<String, int?> _svcMs = <String, int?>{};
@@ -312,6 +314,10 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
       await _channel.invokeMethod('saveNodes',
           <String, String>{'yaml': yaml, 'json': json, 'subUrl': _subUrl});
       await _channel.invokeMethod('setKernel', <String, String>{'kernel': _kernel});
+      await _channel.invokeMethod('setGroups', <String, String>{
+        'groups': _groupSel.entries.map((e) => '${e.key}\t${e.value}').join('\n'),
+        'selectedNode': _selectedNode?.name ?? '',
+      });
       await _channel.invokeMethod('setScene',
           <String, String>{'scene': _scene == '全局代理' ? '全局' : ''});
     } catch (_) {}
@@ -342,7 +348,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
             : '主人，节点导进来啦，一共 ${_nodes.length} 个。点上面的地区选一个，或者直接点开关连接。')
         : '选好啦：${_selected!.flag} ${_selected!.name}。现在只是预览，还没连接——红虚线就是还没接通的意思，点下面开关才会开始连。',
     ConnState.connecting => '正在连 ${_selectedNode?.name ?? _selected?.name ?? ''}，黄线在铺，变绿就是接通了。',
-    ConnState.connected => _selectedNode?.source == '应急公开节点'
+    ConnState.connected => (_selectedNode?.source.contains('CM公开池') ?? false)
         ? '连上啦，我跳个舞庆祝一下：${_selectedNode!.name}。记住哦，这是应急节点，只看公开内容，别登重要账号。'
         : '连上啦，我跳个舞庆祝一下：${_selectedNode?.name ?? _selected?.name ?? ''}。它要是变慢，自愈会先换 IP 和端口，实在不行再换节点。',
     ConnState.failed => '没连上。先选个地区或节点，再点下面开关；还不行就点下面的一键诊断看看。',
@@ -548,12 +554,13 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
           countryCn: picked == '全部地区' ? null : picked);
       if (!mounted) return;
       setState(() {
-        _nodes.removeWhere((NodeItem n) => n.source == '应急公开节点');
+        _nodes.removeWhere((NodeItem n) => n.source.contains('CM公开池'));
+        _emergencyAt = DateTime.now();
         _nodes.addAll(list.take(60));
         _page = 1;
       });
       _showSheet('应急节点',
-          '拉到 ${list.length} 个公开节点，已放进节点页前 60 个并自动测延迟。\n\n公开节点只是兜底：只看公开内容，银行、交易所、邮箱等重要账号不要用。');
+          '来源：CM 公开池 EDT-Pages/Proxy-List（GitHub 公开仓库，志愿者公开节点），协议 socks5/http/https。\n拉到 ${list.length} 个，已放进节点页前 60 个并自动测延迟，更新时间 ${_emergencyAt!.hour.toString().padLeft(2, '0')}:${_emergencyAt!.minute.toString().padLeft(2, '0')}。\n\n风险：公开节点能看到你访问的网站域名，只是兜底看公开内容，银行、交易所、邮箱等重要账号不要用。\nVPN Gate 是 OpenVPN 协议，本软件内核连不了，仅供参考，不会加入可连列表。');
       _testAllDelays();
     } catch (_) {
       if (mounted) _showSheet('拉取失败', '公开节点没拉到，检查网络后再试。');
@@ -574,6 +581,60 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
           (a.delayMs == null || a.delayMs! < 0 ? 99999 : a.delayMs!)
               .compareTo(b.delayMs == null || b.delayMs! < 0 ? 99999 : b.delayMs!));
     });
+  }
+
+
+  void _selectNode(NodeItem n) {
+    setState(() {
+      _selectedNode = n;
+      _state = ConnState.idle; // 选中只是预览，未连接
+      final String cn = n.countryCn.isEmpty ? '未知地区' : n.countryCn;
+      _regionFilter = cn;
+      final double ang = (cn.hashCode % 360) * math.pi / 180;
+      _selected = Region(cn, n.flag.isEmpty ? '🌐' : n.flag, cn,
+          Offset(math.cos(ang) * 0.55, math.sin(ang) * 0.55));
+    });
+    _saveToNative();
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('已选中 ${n.name}，回首页点开关连接'),
+        duration: const Duration(seconds: 2)));
+  }
+
+  Future<void> _groupDialog(String group) async {
+    final List<String> opts = <String>['自动', '直连', ..._nodes.map((n) => n.name)];
+    final String cur = _groupSel[group] ?? '自动';
+    final String? picked = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: const Color(0xFF0B2138),
+      builder: (BuildContext ctx) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+            ListTile(title: Text('$group 走哪条？', style: const TextStyle(color: kText, fontWeight: FontWeight.bold)),
+                subtitle: const Text('自动=测速选最快；直连=不走节点；或指定某个节点。保存后下次连接写入内核配置生效。', style: TextStyle(color: kMuted))),
+            if (_nodes.isEmpty)
+              const ListTile(title: Text('还没有节点，先去节点页导入/拉取应急节点', style: TextStyle(color: kMuted))),
+            for (final String o in opts)
+              ListTile(
+                leading: Icon(o == cur ? Icons.check_circle : Icons.circle_outlined,
+                    color: o == cur ? const Color(0xFF2FFF7D) : kMuted),
+                title: Text(o == '自动' ? '♻️ 自动选择（测速最快）' : (o == '直连' ? 'DIRECT 直连' : o),
+                    style: TextStyle(color: o == cur ? kCyan : kText)),
+                selected: o == cur,
+                selectedTileColor: const Color(0xFF0E4D73),
+                onTap: () => Navigator.pop(ctx, o),
+              ),
+          ]),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _groupSel[group] = picked);
+    await _saveToNative();
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('$group 已设为：$picked（下次连接生效）'),
+          duration: const Duration(seconds: 2)));
+    }
   }
 
   Widget _nodesPage() {
@@ -603,6 +664,16 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                     const SizedBox(height: 10),
                     OutlinedButton.icon(onPressed: _scanQr, icon: const Icon(Icons.qr_code_scanner, color: kCyan), label: const Text('扫码导入', style: TextStyle(color: kText)), style: OutlinedButton.styleFrom(side: const BorderSide(color: kLine))),
                     const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(color: const Color(0xFF2A1E05), borderRadius: BorderRadius.circular(10), border: Border.all(color: const Color(0xFFFFE135))),
+                      child: Text(
+                        '🆘 应急节点来源：CM 公开池 EDT-Pages/Proxy-List（GitHub 公开仓库）· 协议 socks5/http/https · 志愿者公开节点\n'
+                        '更新时间：${_emergencyAt == null ? '还没拉取' : '${_emergencyAt!.month}/${_emergencyAt!.day} ${_emergencyAt!.hour.toString().padLeft(2, '0')}:${_emergencyAt!.minute.toString().padLeft(2, '0')}'} · 风险：节点方能看到访问域名，只看公开内容，勿登银行/交易所/邮箱等重要账号\n'
+                        'VPN Gate：OpenVPN 协议，Mihomo/sing-box 连不了，仅供参考，不加入可连列表。',
+                        style: const TextStyle(color: Color(0xFFFFE9A8), fontSize: 12, height: 1.5)),
+                    ),
+                    const SizedBox(height: 10),
                     if (_subUrl.isNotEmpty)
                       const Text('已保存订阅链接，连接时由内核拉取。', style: TextStyle(color: kMuted)),
                     if (_nodes.isEmpty)
@@ -628,9 +699,13 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                       ListTile(
                         dense: true,
                         selected: _selectedNode == n,
-                        leading: Text(n.flag.isEmpty ? '🌐' : n.flag, style: const TextStyle(fontSize: 20)),
+                        selectedTileColor: const Color(0xFF0E4D73),
+                        selectedColor: kCyan,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10),
+                            side: BorderSide(color: _selectedNode == n ? kCyan : Colors.transparent)),
+                        leading: _selectedNode == n ? const Icon(Icons.check_circle, color: Color(0xFF2FFF7D)) : Text(n.flag.isEmpty ? '🌐' : n.flag, style: const TextStyle(fontSize: 20)),
                         title: Text(n.name, style: const TextStyle(color: kText)),
-                        subtitle: Text('${n.type} · ${n.server}:${n.port} · ${n.source}',
+                        subtitle: Text('${n.type} · ${n.server}:${n.port}\n来源：${n.source}${n.source.contains('CM公开池') ? ' · 志愿者公开节点，勿登重要账号' : ''}',
                             style: const TextStyle(color: kMuted, fontSize: 12)),
                         trailing: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
                           Text(
@@ -652,10 +727,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
                             }),
                           ),
                         ]),
-                        onTap: () => setState(() {
-                          _selectedNode = n;
-                          _state = ConnState.idle;
-                        }),
+                        onTap: () => _selectNode(n),
                       ),
                   ],
                 ),
@@ -704,10 +776,16 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
               _card(
                 title: '精细分流 · 18 分组 / 43 规则集',
                 help: '规则真实写在内核配置里（clash.yaml / sing-box.json，v2.1 共用规则源），连接时由 Mihomo 或 sing-box 执行，不是只做样子。银行、支付、政务强制直连。',
-                child: Wrap(spacing: 10, runSpacing: 10, children: groups.map((String g) =>
-                  Chip(label: Text(g, style: const TextStyle(color: kText)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                  const Text('点任意分组，可选自动 / 直连 / 指定节点，保存后下次连接写入内核配置。', style: TextStyle(color: kMuted, fontSize: 12)),
+                  const SizedBox(height: 10),
+                  Wrap(spacing: 10, runSpacing: 10, children: groups.map((String g) =>
+                    ActionChip(
+                      label: Text('$g · ${_groupSel[g] ?? '自动'}', style: TextStyle(color: _groupSel.containsKey(g) ? kCyan : kText)),
                       backgroundColor: const Color(0xFF0A1E33),
-                      side: const BorderSide(color: kLine))).toList()),
+                      side: BorderSide(color: _groupSel.containsKey(g) ? kCyan : kLine),
+                      onPressed: () => _groupDialog(g))).toList()),
+                ]),
               ),
               const SizedBox(height: 14),
               _card(
@@ -968,7 +1046,7 @@ class _DafeiShellState extends State<DafeiShell> with TickerProviderStateMixin {
               const SizedBox(height: 2),
               _speech(),
               _quoteLine(),
-              if (_selectedNode?.source == '应急公开节点') _emergencyBanner(),
+              if (_selectedNode?.source.contains('CM公开池') ?? false) _emergencyBanner(),
               _powerZone(),
               _exitSection(),
               _servicesSection(),

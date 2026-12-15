@@ -11,7 +11,7 @@ static void* handle_for(const char* path){
     void* h = dlopen(path, RTLD_NOW|RTLD_LOCAL);
     return h;
 }
-JNIEXPORT jint JNICALL Java_com_dafeiyu_client_NativeBridge_start(JNIEnv* env, jclass c, jstring lib, jstring cfg, jint fd, jstring home){
+JNIEXPORT jint JNICALL Java_com_dafeiyu_dafei_1network_NativeBridge_start(JNIEnv* env, jclass c, jstring lib, jstring cfg, jint fd, jstring home){
     const char* lp=(*env)->GetStringUTFChars(env,lib,0);
     const char* cp=(*env)->GetStringUTFChars(env,cfg,0);
     const char* hp=(*env)->GetStringUTFChars(env,home,0);
@@ -20,12 +20,12 @@ JNIEXPORT jint JNICALL Java_com_dafeiyu_client_NativeBridge_start(JNIEnv* env, j
     (*env)->ReleaseStringUTFChars(env,lib,lp);(*env)->ReleaseStringUTFChars(env,cfg,cp);(*env)->ReleaseStringUTFChars(env,home,hp);
     return r;
 }
-JNIEXPORT jint JNICALL Java_com_dafeiyu_client_NativeBridge_stop(JNIEnv* env, jclass c, jstring lib){
+JNIEXPORT jint JNICALL Java_com_dafeiyu_dafei_1network_NativeBridge_stop(JNIEnv* env, jclass c, jstring lib){
     const char* lp=(*env)->GetStringUTFChars(env,lib,0); void* h=handle_for(lp); jint r=-2;
     if(h){ stop_fn f=(stop_fn)dlsym(h,"DfyStop"); if(f) r=f(); }
     (*env)->ReleaseStringUTFChars(env,lib,lp); return r;
 }
-JNIEXPORT jint JNICALL Java_com_dafeiyu_client_NativeBridge_delay(JNIEnv* env, jclass c, jstring lib, jstring name, jstring url){
+JNIEXPORT jint JNICALL Java_com_dafeiyu_dafei_1network_NativeBridge_delay(JNIEnv* env, jclass c, jstring lib, jstring name, jstring url){
     const char* lp=(*env)->GetStringUTFChars(env,lib,0);
     const char* np=(*env)->GetStringUTFChars(env,name,0);
     const char* up=(*env)->GetStringUTFChars(env,url,0);
@@ -40,5 +40,5 @@ static jstring call_str(JNIEnv* env, jstring lib, const char* sym){
         if(f){ char* s=f(); if(s){ r=(*env)->NewStringUTF(env,s); if(fr) fr(s);} } }
     (*env)->ReleaseStringUTFChars(env,lib,lp); return r;
 }
-JNIEXPORT jstring JNICALL Java_com_dafeiyu_client_NativeBridge_version(JNIEnv* env, jclass c, jstring lib){ return call_str(env,lib,"DfyVersion"); }
-JNIEXPORT jstring JNICALL Java_com_dafeiyu_client_NativeBridge_lastError(JNIEnv* env, jclass c, jstring lib){ return call_str(env,lib,"DfyLastError"); }
+JNIEXPORT jstring JNICALL Java_com_dafeiyu_dafei_1network_NativeBridge_version(JNIEnv* env, jclass c, jstring lib){ return call_str(env,lib,"DfyVersion"); }
+JNIEXPORT jstring JNICALL Java_com_dafeiyu_dafei_1network_NativeBridge_lastError(JNIEnv* env, jclass c, jstring lib){ return call_str(env,lib,"DfyLastError"); }

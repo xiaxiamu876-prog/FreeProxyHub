@@ -39,6 +39,11 @@ class MainActivity : FlutterActivity() {
                         prefs.edit().putString("scene", call.argument<String>("scene") ?: "").apply()
                         result.success(true)
                     }
+                    "setGroups" -> {
+                        prefs.edit().putString("groupSel", call.argument<String>("groups") ?: "")
+                            .putString("selectedNode", call.argument<String>("selectedNode") ?: "").apply()
+                        result.success(true)
+                    }
                     "getState" -> result.success(
                         mapOf(
                             "running" to DafeiyuVpnService.running,
@@ -52,7 +57,7 @@ class MainActivity : FlutterActivity() {
                         val lib = applicationInfo.nativeLibraryDir +
                             if (kernel == "singbox") "/libsingbox.so" else "/libclash.so"
                         Thread {
-                            val v = try { NativeBridge.version(lib) } catch (e: Exception) { "" }
+                            val v = try { NativeBridge.version(lib) } catch (e: Throwable) { "" }
                             runOnUiThread { result.success(v ?: "") }
                         }.start()
                     }
@@ -63,7 +68,7 @@ class MainActivity : FlutterActivity() {
                         Thread {
                             val ms = try {
                                 NativeBridge.delay(lib, "🚀 节点选择", "https://www.gstatic.com/generate_204")
-                            } catch (e: Exception) { -1 }
+                            } catch (e: Throwable) { -1 }
                             runOnUiThread { result.success(ms) }
                         }.start()
                     }
@@ -118,7 +123,7 @@ class MainActivity : FlutterActivity() {
                             text = MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(src))).text ?: ""
                         }
                     }
-                } catch (e: Exception) { text = "" }
+                } catch (e: Throwable) { text = "" }
                 runOnUiThread { pendingQr?.success(text); pendingQr = null }
             }.start()
         }

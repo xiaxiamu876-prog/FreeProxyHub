@@ -39,7 +39,7 @@ public class DafeiyuVpnService extends VpnService {
                 NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
                 nm.notify(1,notification("已连接 · "+kernel));
                 sendBroadcast(new Intent("com.dafeiyu.STATE"));
-            }catch(Exception e){
+            }catch(Throwable e){
                 state="连接失败"; running=false;
                 getSharedPreferences("dfy",0).edit().putString("lastError",String.valueOf(e.getMessage())).apply();
                 sendBroadcast(new Intent("com.dafeiyu.STATE"));
@@ -74,7 +74,7 @@ public class DafeiyuVpnService extends VpnService {
             .setSmallIcon(android.R.drawable.ic_dialog_info).setOngoing(true).build();
     }
     private void stopVpn(){
-        try{ if(libPath!=null) NativeBridge.stop(libPath); }catch(Exception ignored){}
+        try{ if(libPath!=null) NativeBridge.stop(libPath); }catch(Throwable ignored){}
         try{ if(tun!=null) tun.close(); }catch(Exception ignored){}
         running=false; state="未连接";
         sendBroadcast(new Intent("com.dafeiyu.STATE"));
