@@ -1,0 +1,65 @@
+name: dafei-windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [dafei-network]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: dafei-network
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode binary assets
+        shell: pwsh
+        run: |
+          Get-ChildItem ci-assets -Recurse -Filter *.b64 | ForEach-Object {
+            $rel = $_.FullName.Substring((Resolve-Path ci-assets).Path.Length + 1) -replace '\.b64$',''
+            $out = Join-Path (Get-Location) $rel
+            New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null
+            [IO.File]::WriteAllBytes($out, [Convert]::FromBase64String((Get-Content $_.FullName -Raw)))
+          }
+          Get-ChildItem assets, assets/pet, windows/runner/resources
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter config --enable-windows-desktop
+      - run: flutter doctor -v
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: build windows (verbose, tee log)
+        shell: pwsh
+        run: |
+          flutter build windows --release -v 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/windows-build.log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: upload build log on failure
+        if: failure()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view dafei-v1 -R $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create dafei-v1 -R $env:GITHUB_REPOSITORY --title 'dafei' --notes 'Flutter build' --target $env:GITHUB_SHA }
+          gh release upload dafei-v1 "$env:RUNNER_TEMP/windows-build.log" -R $env:GITHUB_REPOSITORY --clobber
+      - name: bundle cores and zip
+        shell: pwsh
+        run: |
+          $rel = 'build/windows/x64/runner/Release'
+          New-Item -ItemType Directory -Force "$rel/cores" | Out-Null
+          Invoke-WebRequest 'https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-windows-amd64-v1.19.35.zip' -OutFile m.zip
+          Expand-Archive m.zip m; Copy-Item m/mihomo-windows-amd64.exe "$rel/cores/mihomo.exe"
+          Invoke-WebRequest 'https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-windows-amd64.zip' -OutFile s.zip
+          Expand-Archive s.zip s; Copy-Item s/sing-box-1.14.9-windows-amd64/sing-box.exe "$rel/cores/sing-box.exe"
+          Get-ChildItem $rel/cores
+          Compress-Archive -Path "$rel/*" -DestinationPath "$env:RUNNER_TEMP/dafei-network-windows.zip" -Force
+      - name: publish release asset
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view dafei-v1 -R $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) { gh release create dafei-v1 -R $env:GITHUB_REPOSITORY --title 'dafei' --notes 'Flutter build' --target $env:GITHUB_SHA }
+          gh release upload dafei-v1 "$env:RUNNER_TEMP/dafei-network-windows.zip" -R $env:GITHUB_REPOSITORY --clobber
